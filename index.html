@@ -683,8 +683,6 @@ h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outli
 .gl p { margin: 0 0 6px; } .gl-ex { color: var(--text-muted); }
 .cl-text { font: 600 19px/1.45 'Playfair Display', serif; margin: 0 0 0.8rem; }
 .cl-where { font-size: 14px; color: var(--text-muted); margin: 0 0 1rem; }
-#claims label { display: block; font-size: 14px; margin-bottom: 6px; }
-#cl-ev { width: 100%; box-sizing: border-box; padding: 10px 12px; font: 400 15px/1.5 'DM Sans', sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--border-hover); border-radius: 8px; resize: vertical; }
 .cl-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 0; }
 .cl-btns .opt { justify-content: center; }
 #cl-next { margin-top: 12px; }
@@ -696,14 +694,6 @@ h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outli
 }
 @media print { .path, .qc, #term-box { display: none !important; } .term { border: none; } .map-b { break-inside: avoid; } }
 
-.own { margin-top: 1rem; }
-.own h3 { font-size: 16px; font-weight: 500; margin: 0 0 0.5rem; }
-.own label { display: block; font-size: 14px; margin: 0.8rem 0 6px; }
-.own select, .own textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; font: 400 15px/1.5 'DM Sans', sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--border-hover); border-radius: 8px; }
-.own textarea { resize: vertical; margin-bottom: 12px; }
-#own-fb p { font-size: 14.5px; line-height: 1.65; margin: 0.9rem 0 0; }
-#own-fb mark { color: var(--accent); background: none; }
-#own-fb strong { font-weight: 500; }
 </style>
 </head>
 <body>
@@ -752,7 +742,7 @@ h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outli
       <li><button type="button" onclick="goSec('sec-01')"><b>1 Read</b><span>Work through the Overview, then Facts &amp; Data. Tap underlined terms for an explanation.</span></button></li>
       <li id="p-qc"><button type="button" onclick="goSec('qc-02')"><b>2 Quick Checks</b><span>Four short checks within the Overview: Did you understand the section?</span></button></li>
       <li id="p-voc"><button type="button" onclick="goTab('vocab','voc-01')"><b>3 Vocabulary &amp; Glossary</b><span>Learn the expressions and use them in sentences. Look up terms in the glossary whenever you need them.</span></button></li>
-      <li id="p-cl"><button type="button" onclick="goTab('quiz','claims-h')"><b>4 Check the Claim</b><span>Judge six statements and find the evidence.</span></button></li>
+      <li id="p-cl"><button type="button" onclick="goTab('quiz','claims-h')"><b>4 Check the Claim</b><span>Find the evidence and judge six statements.</span></button></li>
       <li id="p-quiz"><button type="button" onclick="goTab('quiz','quiz-h')"><b>5 Quiz</b><span>24 questions on the whole page, with a result by topic.</span></button></li>
     </ol>
   </section>
@@ -1045,7 +1035,7 @@ h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outli
 
   <div class="info-section">
     <h2 class="info-section-title" id="sec-07" tabindex="-1"><span class="num">07</span> The Big Picture</h2>
-    <p class="info-body">The map brings the four parts of the topic together. Explain each branch in your own words before you go on.</p>
+    <p class="info-body">The map brings the four parts of the topic together. Use it to revise before you go on to the quiz.</p>
     <div class="map"><div class="map-c">Black Lives Matter</div><div class="map-g"><div class="map-b am"><h3>Origins<span>The movement</span></h3><ul><li><b>Trigger:</b> the death of Trayvon Martin (2012) and the acquittal of George Zimmerman (2013)</li><li><b>Founders:</b> Garza’s post, Cullors’s hashtag, Tometi’s platforms</li><li><b>Structure:</b> decentralized, with many local groups</li></ul></div><div class="map-b rd"><h3>Key Cases<span>What drove the protests</span></h3><ul><li><b>2014:</b> Eric Garner and Michael Brown</li><li><b>2020:</b> George Floyd, Ahmaud Arbery, and Breonna Taylor</li><li><b>2021:</b> the Chauvin verdict, a rare conviction</li></ul></div><div class="map-b bl"><h3>Politics and Law<span>Reform and rollback</span></h3><ul><li><b>Obama:</b> consent decrees and limits on military equipment</li><li><b>Trump:</b> rollbacks from 2017 and again from 2025</li><li><b>Biden:</b> an executive order, signed in 2022 and revoked in 2025</li><li><b>Congress:</b> the George Floyd Act passed the House and stalled in the Senate</li></ul></div><div class="map-b gr"><h3>Debate<span>What remains contested</span></h3><ul><li><b>Support:</b> 67% in June 2020, 52% in 2025</li><li><b>Protests:</b> 94% without violence or damage, but $1–2 billion in insured losses</li><li><b>“Defund the police”:</b> a call to redirect money, often understood as abolition</li><li><b>Open question:</b> Does equality exist in ideals only or also in everyday life?</li></ul></div></div></div>
   </div>
 
@@ -1203,16 +1193,6 @@ h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outli
       <div class="v-panel"><h3>Civil case</h3><p>A person, an organization, or the government files a <em>lawsuit</em>. The case can end with a <em>settlement</em> or a court decision, for example on compensation.</p></div>
     </div>
     <div class="v-panel" id="v-use"></div>
-    <div class="v-panel own" id="own">
-      <h3>Your own sentences</h3>
-      <p class="v-lead">Choose a case from this page. Write two sentences about it and use one core expression in each.</p>
-      <label for="own-case">Case</label>
-      <select id="own-case" onchange="ownReset()"><option value="garner">Eric Garner</option><option value="floyd">George Floyd</option><option value="arbery">Ahmaud Arbery</option></select>
-      <label for="own-text">Your two sentences</label>
-      <textarea id="own-text" rows="4"></textarea>
-      <button type="button" class="btn primary" onclick="ownCheck()">Compare</button>
-      <div id="own-fb" role="status"></div>
-    </div>
   </section>
 
   <section class="v-block">
@@ -1261,7 +1241,7 @@ h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outli
   </div>
   <section class="v-block">
     <h2 class="info-section-title" id="claims-h" tabindex="-1"><span class="num">01</span> Check the Claim</h2>
-    <p class="v-lead">Read each claim and look for evidence on this page. Note the evidence, then decide: Is the claim supported, false, or misleading? A misleading claim contains something true but gives a wrong impression.</p>
+    <p class="v-lead">Read each claim and look for evidence on this page. Then decide: Is the claim supported, false, or misleading? A misleading claim contains something true but gives a wrong impression.</p>
     <div class="v-panel" id="claims"></div>
   </section>
   <h2 class="info-section-title" id="quiz-h" tabindex="-1"><span class="num">02</span> Quiz</h2>
@@ -1359,13 +1339,12 @@ let cs = { pos: 0, ok: 0, pick: null };
 function clRender(focus) {
   const box = document.getElementById('claims');
   if (cs.pos >= CLAIMS.length) {
-    box.innerHTML = `<div class="v-count">Finished</div><p class="cl-text" tabindex="-1">${cs.ok} of ${CLAIMS.length} claims judged correctly.</p><p class="v-lead">Which claim surprised you most? Explain to a partner which piece of evidence was decisive.</p><button type="button" class="btn" onclick="cs={pos:0,ok:0,pick:null};clRender(true)">Start again</button>`;
+    box.innerHTML = `<div class="v-count">Finished</div><p class="cl-text" tabindex="-1">${cs.ok} of ${CLAIMS.length} claims judged correctly.</p><p class="v-lead">Read the sections again that belong to the claims you misjudged.</p><button type="button" class="btn" onclick="cs={pos:0,ok:0,pick:null};clRender(true)">Start again</button>`;
     pMark('cl');
   } else {
     const c = CLAIMS[cs.pos], p = cs.pick;
     box.innerHTML = `<div class="v-count">Claim ${cs.pos + 1} of ${CLAIMS.length}</div><p class="cl-text" tabindex="-1">“${c[0]}”</p>
       <p class="cl-where">Where to look: <button type="button" class="bd-go" onclick="${c[3] === 'facts' ? "goTab('facts')" : "goSec('" + c[3] + "')"}">${c[2]} →</button></p>
-      <label for="cl-ev">Your evidence: a figure, a name, or a short quotation</label><textarea id="cl-ev" rows="2"></textarea>
       <div class="cl-btns" role="group" aria-label="Your verdict">${Object.keys(V_NAMES).map(v => `<button type="button" class="opt" data-v="${v}" onclick="clPick('${v}')">${V_NAMES[v]}</button>`).join('')}</div><div id="cl-fb"></div>`;
   }
   if (focus) setTimeout(() => box.querySelector('.cl-text').focus({ preventScroll: true }), 60);
@@ -1374,7 +1353,7 @@ function clPick(v) {
   if (cs.pick !== null) return;
   cs.pick = v; const c = CLAIMS[cs.pos], ok = v === c[1]; if (ok) cs.ok++;
   document.querySelectorAll('.cl-btns .opt').forEach(b => { b.disabled = true; if (b.dataset.v === c[1]) b.classList.add('reveal-correct'); else if (b.dataset.v === v) b.classList.add('wrong'); });
-  document.getElementById('cl-fb').innerHTML = `<div class="feedback ${ok ? 'correct' : 'wrong'}" role="status"><strong>${ok ? '✓ Correct:' : '✗ Better:'} ${V_NAMES[c[1]].toLowerCase()}</strong>${c[4]} Compare this with your own evidence.</div><button type="button" class="btn primary" id="cl-next" onclick="cs.pos++;cs.pick=null;clRender(true)">${cs.pos < CLAIMS.length - 1 ? 'Next claim →' : 'See result →'}</button>`;
+  document.getElementById('cl-fb').innerHTML = `<div class="feedback ${ok ? 'correct' : 'wrong'}" role="status"><strong>${ok ? '✓ Correct:' : '✗ Better:'} ${V_NAMES[c[1]].toLowerCase()}</strong>${c[4]}</div><button type="button" class="btn primary" id="cl-next" onclick="cs.pos++;cs.pick=null;clRender(true)">${cs.pos < CLAIMS.length - 1 ? 'Next claim →' : 'See result →'}</button>`;
   setTimeout(() => document.getElementById('cl-next').focus({ preventScroll: true }), 60);
 }
 
@@ -1404,21 +1383,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') termClose();
 document.addEventListener('click', e => { if (!e.target.closest('#term-box, .term')) termClose(true); });
 document.addEventListener('DOMContentLoaded', () => { Object.keys(QC).forEach(qcRender); clRender(); termMark(); pShow(); });
 
-
-/* ─── OWN SENTENCES ─── */
-const OWN = {
-  garner: 'Eric Garner’s last words became <mark>a rallying cry</mark> for the movement. His death also raised questions about <mark>the use of force</mark> by police.',
-  floyd: 'The video of George Floyd’s death <mark>sparked public outrage</mark> around the world. In April 2021 the jury <mark>reached a verdict</mark> and found Derek Chauvin guilty on all three counts.',
-  arbery: 'The men who killed Ahmaud Arbery <mark>faced criminal charges</mark> only after more than two months. Protesters demanded that they be <mark>held accountable</mark>.'
-};
-const OWN_RX = { 0: 'fac(e|es|ed|ing) (criminal )?charges', 1: 'reach(es|ed|ing)? (a|the|its|their) verdict', 2: 'acquit', 3: 'fil(e|es|ed|ing) (a |the )?(civil )?lawsuit', 4: 'misconduct', 5: 'use of (deadly |excessive )?force', 6: 'h(old|olds|eld|olding) .{0,45}accountable|be accountable|held accountable', 7: 'impunity', 8: 'issu(e|es|ed|ing) (an |the )?(executive )?order', 20: 'revok(e|es|ed|ing)', 10: 'systemic racism', 11: 'disproportionately', 12: 'spark(s|ed|ing)? .{0,25}outrage', 13: 'rallying cry', 14: 'backlash', 15: 'root causes?' };
-function ownReset() { document.getElementById('own-fb').innerHTML = ''; }
-function ownCheck() {
-  const t = document.getElementById('own-text').value.trim(), fb = document.getElementById('own-fb');
-  if (!t) { fb.innerHTML = '<p>Write your sentences first.</p>'; return; }
-  const hit = Object.keys(OWN_RX).filter(k => new RegExp(OWN_RX[k], 'i').test(t)).map(k => vEsc(V_WORDS[k].e));
-  fb.innerHTML = `<p><strong>Core expressions found:</strong> ${hit.length ? hit.join(', ') : 'none yet. Look at the cards in "Learn" and add one.'}</p><p><strong>One possible version:</strong> ${OWN[document.getElementById('own-case').value]}</p><p><strong>Check your own text:</strong> Is the fact correct? Does the expression fit the situation? Is the verb in the right tense?</p>`;
-}
 
 /* ─── QUIZ DATA ─── */
 const questions = [
