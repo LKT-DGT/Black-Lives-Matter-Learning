@@ -13,6 +13,10 @@ This applies to this page only. British English remains the standard for the oth
 - Table of contents and "Contents" button on the Overview page
 - Quiz: result by topic with links to the matching section, keyboard focus moves on by itself, feedback is announced to screen readers. The 24 questions are unchanged.
 - Learning path, four Quick Checks, glossary with terms explained on tap, "Check the Claim", and "The Big Picture"
+- Legal terms revised after a second review: qualified immunity, consent decree, second- and third-degree murder (checked against Minnesota Statutes 609.19 and 609.195), misconduct registry, DEI, decentralized movement
+- Section "Why Officers Rarely Face Charges" renamed "Why Officers Are Rarely Held Accountable", because qualified immunity concerns civil lawsuits
+- Unit corrected: 40 million unemployment claims, not 40 million people
+- Vocabulary: "to revoke an order" is now a core expression, "to repeal a law" belongs to Go Deeper. New: "Your own sentences"
 - "Pattern and practice" corrected to the legal term "pattern or practice" (34 U.S.C. § 12601)
 - Milestones "Five years after Floyd" and "New cases, old questions" set as lists
 - Sean Grayson died in prison in August 2026 (CBS Chicago, 24 August 2026)
