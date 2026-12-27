@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Black Lives Matter — Information & Quiz</title>
+<meta name="description" content="Interactive English learning page on Black Lives Matter: background, facts and law, topic vocabulary and a quiz. Advanced level.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -19,7 +20,7 @@
   --border-hover: rgba(255,255,255,0.18);
   --text:         #f0ede6;
   --text-muted:   #9a9590;
-  --text-faint:   #525050;
+  --text-faint:   #928d88;
   --accent:       #e8c547;
   --accent-dim:   rgba(232,197,71,0.12);
   --accent-border:rgba(232,197,71,0.28);
@@ -607,6 +608,93 @@ body::before {
 @media (max-width: 640px) { .v-compare { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .nav-tab { padding: 6px 8px; font-size: 12.5px; } .nav-tabs { gap: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* ─── OPTIMIZATION, DECEMBER 27, 2026 ─── */
+h2.info-section-title { scroll-margin-top: 76px; }
+h2.info-section-title:focus, .q-text:focus, .score-big:focus, .toc:focus { outline: none; }
+.toc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 2.75rem; scroll-margin-top: 76px; }
+.toc-label { grid-column: 1 / -1; font-size: 12px; font-weight: 500; color: var(--text-muted); }
+.toc a { display: block; padding: 10px 12px; font-size: 13.5px; color: var(--text); text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.toc a b { color: var(--accent); font-weight: 500; margin-right: 4px; }
+.toc a:hover { border-color: var(--accent-border); }
+.ms-list { margin: 0; padding-left: 1.1em; }
+.ms-list li { margin-bottom: 0.45em; }
+.src { font-size: 12px; }
+.to-top { position: fixed; right: 16px; bottom: 16px; z-index: 50; padding: 9px 14px; font: 500 13px 'DM Sans', sans-serif; color: #0a0a0a; background: var(--accent); border: none; border-radius: 8px; cursor: pointer; display: none; }
+.to-top.show { display: block; }
+.bd { margin: 1.5rem 0; padding: 1.1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.bd h2 { font-size: 15px; font-weight: 500; margin: 0 0 0.6rem; }
+.bd ul { list-style: none; margin: 0; padding: 0; }
+.bd li { display: grid; grid-template-columns: 1fr 60px 220px; gap: 10px; align-items: center; padding: 8px 0; font-size: 14px; border-top: 1px solid var(--border); }
+.bd-num { color: var(--text-muted); }
+.bd-ok { color: #8fc79f; font-size: 13px; }
+.bd-mid { color: var(--text-muted); font-size: 13px; }
+.bd-go { font: 500 13px 'DM Sans', sans-serif; text-align: left; color: var(--accent); background: none; border: none; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { .toc { grid-template-columns: 1fr 1fr; } .bd li { grid-template-columns: 1fr auto; } .bd-go, .bd-ok, .bd-mid { grid-column: 1 / -1; } }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface2: #fff; --surface3: #fff; --border: #bbb; --text: #000; --text-muted: #222; --text-faint: #444; --accent: #000; --accent-dim: #fff; --accent-border: #999; --red: #000; --green: #000; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body::before, body::after, .top-nav, .toc, .to-top, .nav, .btn { display: none !important; }
+  * { box-shadow: none !important; animation: none !important; transition: none !important; }
+  .page.active { opacity: 1 !important; transform: none !important; padding: 0 !important; }
+  [style*="color:#7ab0e0"], [style*="color:#e0a070"], .pol-step-tag, .demand-box-label { color: #000 !important; }
+  .milestone-item, .pol-step, .stat-card, .fact-card { break-inside: avoid; }
+}
+
+/* ─── LEARNING PATH AND CHECKS ─── */
+.path { margin: 0 0 1.75rem; }
+.path h2, .qc h3 { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; margin: 0 0 0.75rem; }
+.path ol { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.path li + li { border-top: 1px solid var(--border); }
+.path button { display: grid; grid-template-columns: 210px 1fr 24px; gap: 12px; width: 100%; padding: 12px 16px; text-align: left; background: none; border: none; color: var(--text); font: 400 14px/1.5 'DM Sans', sans-serif; cursor: pointer; }
+.path button:hover { background: var(--surface2); }
+.path b { font-weight: 500; color: var(--accent); }
+.path span { color: var(--text-muted); }
+.path li.done button::after { content: '✓' / 'done'; color: #8fc79f; font-weight: 700; }
+.qc { margin: 0 0 3rem; padding: 1.4rem 1.5rem; background: var(--surface); border: 1px solid var(--accent-border); border-radius: 14px; scroll-margin-top: 76px; }
+.qc-lead { font-size: 13.5px; color: var(--text-muted); margin: 0 0 1.1rem; }
+.qc-q { margin-bottom: 1.5rem; }
+.qc-q > p { font-size: 15px; line-height: 1.55; margin: 0 0 0.7rem; }
+.qc-end { font-size: 14px; margin: 0; }
+.feedback:focus, .cl-text:focus { outline: none; }
+.map-c { width: fit-content; margin: 0 auto; padding: 14px 28px; font: 600 20px 'Playfair Display', serif; color: #0a0a0a; background: var(--accent); border-radius: 999px; }
+.map-g { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 44px; position: relative; padding-top: 34px; }
+.map-g::before { content: ''; position: absolute; left: calc(50% - 1px); top: 0; height: calc(100% - 60px); width: 2px; background: var(--border-hover); }
+.map-b { position: relative; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--mc); border-radius: 10px; padding: 14px 16px; }
+.map-b::before { content: ''; position: absolute; top: 24px; width: 22px; height: 2px; background: var(--mc); }
+.map-b:nth-child(odd)::before { right: -23px; }
+.map-b:nth-child(even)::before { left: -23px; }
+.map-b h3 { font-size: 16px; font-weight: 500; color: var(--mc); margin: 0 0 8px; }
+.map-b h3 span { display: block; font-size: 12.5px; font-weight: 400; color: var(--text-muted); }
+.map-b ul { margin: 0; padding-left: 1.1em; font-size: 13.5px; line-height: 1.6; color: var(--text-muted); }
+.map-b li { margin-bottom: 5px; }
+.map-b li b { color: var(--text); font-weight: 500; }
+.map-b.am { --mc: #e8c547; } .map-b.rd { --mc: #e08a80; } .map-b.bl { --mc: #7ab0e0; } .map-b.gr { --mc: #8fc79f; }
+.term { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: help; text-align: inherit; border-bottom: 1.5px dashed var(--accent); }
+.term:hover { color: var(--accent); }
+#term-box { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 200; width: min(560px, calc(100vw - 24px)); padding: 16px 18px; background: #26241d; border: 1px solid var(--accent); border-radius: 12px; }
+#term-box strong { font: 600 17px 'Playfair Display', serif; color: var(--accent); }
+#term-box p { font-size: 14.5px; line-height: 1.6; margin: 6px 0 12px; }
+#term-box div { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.gl-field { font-size: 13px; font-weight: 500; color: var(--accent); margin: 1.4rem 0 0.5rem; }
+.gl { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px; scroll-margin-top: 90px; }
+.gl summary { padding: 11px 14px; font-size: 15px; cursor: pointer; }
+.gl div { padding: 0 14px 12px; font-size: 14px; line-height: 1.65; }
+.gl p { margin: 0 0 6px; } .gl-ex { color: var(--text-muted); }
+.cl-text { font: 600 19px/1.45 'Playfair Display', serif; margin: 0 0 0.8rem; }
+.cl-where { font-size: 14px; color: var(--text-muted); margin: 0 0 1rem; }
+#claims label { display: block; font-size: 14px; margin-bottom: 6px; }
+#cl-ev { width: 100%; box-sizing: border-box; padding: 10px 12px; font: 400 15px/1.5 'DM Sans', sans-serif; color: var(--text); background: var(--bg); border: 1px solid var(--border-hover); border-radius: 8px; resize: vertical; }
+.cl-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 0; }
+.cl-btns .opt { justify-content: center; }
+#cl-next { margin-top: 12px; }
+#quiz-h, #claims-h { scroll-margin-top: 76px; }
+@media (max-width: 640px) {
+  .path button { grid-template-columns: 1fr 22px; gap: 2px 10px; } .path span { grid-column: 1; } .path li.done button::after { grid-column: 2; grid-row: 1; }
+  .map-g { grid-template-columns: 1fr; gap: 16px; padding: 20px 0 0 22px; } .map-g::before { left: 2px; } .map-b::before, .map-b:nth-child(odd)::before { left: -21px; right: auto; width: 20px; }
+  .cl-btns { grid-template-columns: 1fr; } .qc { padding: 1.1rem 1rem; }
+}
+@media print { .path, .qc, #term-box { display: none !important; } .term { border: none; } .map-b { break-inside: avoid; } }
 </style>
 </head>
 <body>
@@ -649,16 +737,29 @@ body::before {
     </div>
   </div>
 
+  <section class="path" aria-label="Your path through this page">
+    <h2>Your path through this page</h2>
+    <ol>
+      <li><button type="button" onclick="goSec('sec-01')"><b>1 Read</b><span>Work through the Overview, then Facts &amp; Data. Tap underlined terms for an explanation.</span></button></li>
+      <li id="p-qc"><button type="button" onclick="goSec('qc-02')"><b>2 Quick Checks</b><span>Four short checks within the Overview: Did you understand the section?</span></button></li>
+      <li id="p-voc"><button type="button" onclick="goTab('vocab','voc-01')"><b>3 Vocabulary &amp; Glossary</b><span>Learn the expressions and use them in sentences.</span></button></li>
+      <li id="p-cl"><button type="button" onclick="goTab('quiz','claims-h')"><b>4 Check the Claim</b><span>Judge six statements and find the evidence.</span></button></li>
+      <li id="p-quiz"><button type="button" onclick="goTab('quiz','quiz-h')"><b>5 Quiz</b><span>24 questions on the whole page, with a result by topic.</span></button></li>
+    </ol>
+  </section>
+
+  <nav class="toc" id="toc-top" tabindex="-1" aria-label="On this page"><span class="toc-label">On this page</span><a href="#sec-01" onclick="return goSec('sec-01')"><b>01</b> What is BLM?</a><a href="#sec-02" onclick="return goSec('sec-02')"><b>02</b> Origins</a><a href="#sec-03" onclick="return goSec('sec-03')"><b>03</b> Key Milestones</a><a href="#sec-04" onclick="return goSec('sec-04')"><b>04</b> Politics &amp; Reform</a><a href="#sec-05" onclick="return goSec('sec-05')"><b>05</b> Significance Today</a><a href="#sec-06" onclick="return goSec('sec-06')"><b>06</b> Criticism and Debate</a><a href="#sec-07" onclick="return goSec('sec-07')"><b>07</b> The Big Picture</a></nav>
+
   <!-- What is BLM -->
   <div class="info-section">
-    <div class="info-section-title"><span class="num">01</span> What is Black Lives Matter?</div>
+    <h2 class="info-section-title" id="sec-01" tabindex="-1"><span class="num">01</span> What is Black Lives Matter?</h2>
     <p class="info-body">Black Lives Matter (BLM) is a social movement founded in 2013 that campaigns against police violence and systemic racism directed at Black people. It is widely understood as a modern continuation—a "remix"—of the long struggle for Black freedom in the United States.</p>
     <div class="quote-block">"I continue to be surprised at how little Black lives matter. […] Black people. I love you. I love us. Our lives matter."<br><span style="font-size:14px; font-style:normal; color: var(--text-faint);">— Alicia Garza, Facebook post, July 13, 2013 <a class="src" href="https://www.theguardian.com/us-news/2017/jan/17/black-lives-matter-birth-of-a-movement" target="_blank" rel="noopener">quoted in The Guardian</a></span></div>
   </div>
 
   <!-- Origins -->
   <div class="info-section">
-    <div class="info-section-title"><span class="num">02</span> Origins (2012–2013)</div>
+    <h2 class="info-section-title" id="sec-02" tabindex="-1"><span class="num">02</span> Origins (2012–2013)</h2>
     <p class="info-body">The movement was sparked by the death of 17-year-old <strong style="color:var(--text)">Trayvon Martin</strong>, shot by neighborhood watch volunteer George Zimmerman in 2012. When Zimmerman was acquitted on <strong style="color:var(--text)">July 13, 2013</strong>, activist <strong style="color:var(--text)">Alicia Garza</strong> wrote a Facebook post that same day—"a love letter to Black people"—which ended with the words "Our lives matter." Her friend <strong style="color:var(--text)">Patrisse Cullors</strong> replied by sharing it with the hashtag <em>#BlackLivesMatter</em>, the first known use of the hashtag, which then spread on Facebook and Twitter. <strong style="color:var(--text)">Opal Tometi</strong> (now Ayọ Tometi) then bought the domain blacklivesmatter.com and set up the movement's Facebook and Twitter pages. <a class="src" href="https://www.history.com/this-day-in-history/july-13/blacklivesmatter-hashtag-first-appears-facebook-sparking-a-movement" target="_blank" rel="noopener">HISTORY</a> <a class="src" href="https://msmagazine.com/2021/02/01/black-history-monthblack-lives-matter-opal-tometi-racial-justice/" target="_blank" rel="noopener">Tometi in Ms. Magazine</a> <a class="src" href="https://apnews.com/article/black-lives-matter-10th-anniversary-trayvon-martin-c2d79ae4639934ca1eb77d6b54c16f8b" target="_blank" rel="noopener">AP</a></p>
 
     <div class="founders-grid">
@@ -686,130 +787,134 @@ body::before {
     </div>
   </div>
 
+  <section class="qc" id="qc-02" aria-label="Quick check 02"></section>
+
   <!-- Milestones -->
   <div class="info-section">
-    <div class="info-section-title"><span class="num">03</span> Key Milestones</div>
+    <h2 class="info-section-title" id="sec-03" tabindex="-1"><span class="num">03</span> Key Milestones</h2>
     <div class="milestones">
       <div class="milestone">
         <div class="milestone-year">2012</div>
         <div class="milestone-body">
-          <div class="milestone-name">Trayvon Martin</div>
+          <div class="milestone-name" role="heading" aria-level="4">Trayvon Martin</div>
           <div class="milestone-desc">Trayvon Martin is shot and killed by George Zimmerman. Zimmerman's acquittal the following year helps spark the founding of BLM.</div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2014</div>
         <div class="milestone-body">
-          <div class="milestone-name">Eric Garner—"I can't breathe"</div>
+          <div class="milestone-name" role="heading" aria-level="4">Eric Garner—"I can't breathe"</div>
           <div class="milestone-desc">Garner dies after a police officer applies a chokehold. His last words—"I can't breathe"—become a rallying cry for the movement worldwide; he said them eleven times. <a class="src" href="https://english.elpais.com/usa/2024-07-17/taking-a-breath-back-for-eric-garner-10-years-after-his-death-at-the-hands-of-a-new-york-police-officer.html" target="_blank" rel="noopener">El País</a></div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2014</div>
         <div class="milestone-body">
-          <div class="milestone-name">Michael Brown—Ferguson, Missouri</div>
+          <div class="milestone-name" role="heading" aria-level="4">Michael Brown—Ferguson, Missouri</div>
           <div class="milestone-desc">Brown's fatal shooting by police leads to weeks of mass protests in Ferguson, the deployment of the National Guard (August 18, 2014), and intense national debate about police brutality. <a class="src" href="https://apnews.com/general-news-07f36e4c758042ec81ab3db02a6470b9" target="_blank" rel="noopener">AP</a></div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2020</div>
         <div class="milestone-body">
-          <div class="milestone-name">George Floyd, Ahmaud Arbery, Breonna Taylor</div>
+          <div class="milestone-name" role="heading" aria-level="4">George Floyd, Ahmaud Arbery, Breonna Taylor</div>
           <div class="milestone-desc">Video footage of George Floyd's death during the COVID-19 pandemic triggers the largest protests in the movement's history—an estimated 15 to 26 million people took part in the U.S. alone <a class="src" href="https://www.nytimes.com/interactive/2020/07/03/us/george-floyd-protests-crowd-size.html" target="_blank" rel="noopener">New York Times</a>. The pandemic context matters: communities of color were disproportionately affected by COVID-19 <a class="src" href="https://www.kff.org/racial-equity-and-health-policy/covid-19-cases-and-deaths-by-race-ethnicity-current-data-and-changes-over-time/" target="_blank" rel="noopener">KFF</a>, and by late May 2020 more than 40 million Americans had filed for unemployment benefits <a class="src" href="https://fortune.com/2020/05/28/us-unemployment-rate-numbers-claims-this-week-total-job-losses-may-28-2020-benefits-claims-job-losses/" target="_blank" rel="noopener">Fortune</a>—adding economic hardship to racial grief. The deaths of Ahmaud Arbery and Breonna Taylor that same year further fuel public outrage.</div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2021</div>
         <div class="milestone-body">
-          <div class="milestone-name">Chauvin verdict—a rare conviction</div>
+          <div class="milestone-name" role="heading" aria-level="4">Chauvin verdict—a rare conviction</div>
           <div class="milestone-desc">On April 20, 2021, former Minneapolis police officer Derek Chauvin was found guilty on all three counts in George Floyd's death: second-degree unintentional murder, third-degree murder, and second-degree manslaughter. On June 25, 2021, he was sentenced to 22.5 years in state prison <a class="src" href="https://www.reuters.com/world/us/ex-policeman-derek-chauvin-be-sentenced-george-floyds-murder-2021-06-25/" target="_blank" rel="noopener">Reuters</a>. The verdict was widely seen as a landmark moment—precisely because convictions of police officers for killings on duty are so rare.</div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2021</div>
         <div class="milestone-body">
-          <div class="milestone-name">George Floyd Justice in Policing Act—passed, then stalled</div>
+          <div class="milestone-name" role="heading" aria-level="4">George Floyd Justice in Policing Act—passed, then stalled</div>
           <div class="milestone-desc">The House of Representatives passed H.R. 1280 on March 3, 2021 (220–212), a far-reaching federal police reform bill. It would have banned chokeholds, restricted qualified immunity, and created a national misconduct registry. The bill never received a Senate vote—it died in bipartisan negotiations later that year, which shows how hard it was to win enough support for this specific bill. <a class="src" href="https://www.congress.gov/bill/117th-congress/house-bill/1280/all-actions" target="_blank" rel="noopener">Congress.gov</a></div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2022</div>
         <div class="milestone-body">
-          <div class="milestone-name">Biden's Executive Order on Policing</div>
+          <div class="milestone-name" role="heading" aria-level="4">Biden's Executive Order on Policing</div>
           <div class="milestone-desc">On May 25, 2022—the second anniversary of Floyd's death—President Biden signed Executive Order 14074, "Advancing Effective, Accountable Policing and Criminal Justice Practices to Enhance Public Trust and Public Safety" <a class="src" href="https://www.federalregister.gov/documents/2022/05/31/2022-11810/advancing-effective-accountable-policing-and-criminal-justice-practices-to-enhance-public-trust-and" target="_blank" rel="noopener">Federal Register</a>. It created a national database of police misconduct for federal officers, restricted chokeholds and no-knock warrants at the federal level, and encouraged state and local departments to follow. Because the order could only bind federal agencies directly, its reach was limited.</div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2025</div>
         <div class="milestone-body">
-          <div class="milestone-name">Trump 2.0—Biden's policing order rescinded</div>
+          <div class="milestone-name" role="heading" aria-level="4">Trump 2.0—Biden's policing order rescinded</div>
           <div class="milestone-desc">On January 20, 2025, in the first hours of his second term, President Trump signed Executive Order 14148 ("Initial Rescissions of Harmful Executive Orders"), which expressly revoked Biden's policing order. The same day he signed EO 14151, which ordered federal DEI programs to be closed. <a class="src" href="https://www.federalregister.gov/documents/2025/01/29/2025-01953/ending-radical-and-wasteful-government-dei-programs-and-preferencing" target="_blank" rel="noopener">EO 14151</a> <a class="src" href="https://www.federalregister.gov/documents/2025/01/28/2025-01901/initial-rescissions-of-harmful-executive-orders-and-actions" target="_blank" rel="noopener">EO 14148</a></div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2025</div>
         <div class="milestone-body">
-          <div class="milestone-name">Symbols removed, reform tools dismantled</div>
+          <div class="milestone-name" role="heading" aria-level="4">Symbols removed, reform tools dismantled</div>
           <div class="milestone-desc">In March 2025 Washington, D.C. removed Black Lives Matter Plaza near the White House under pressure from President Trump and the Republican-controlled Congress <a class="src" href="https://apnews.com/article/black-lives-matter-plaza-dc-bowser-trump-15267d8ac421cd44a0328aeb3f84d805" target="_blank" rel="noopener">AP</a>. On April 28, Trump signed EO 14288, "Strengthening and Unleashing America's Law Enforcement" <a class="src" href="https://www.federalregister.gov/d/2025-07790" target="_blank" rel="noopener">Federal Register</a>. On May 21, the Justice Department announced that it would drop its lawsuits and proposed consent decrees against the Minneapolis and Louisville police and retract Biden-era findings against six other departments, including Phoenix and Memphis <a class="src" href="https://www.justice.gov/opa/pr/us-department-justices-civil-rights-division-dismisses-biden-era-police-investigations-and" target="_blank" rel="noopener">U.S. Department of Justice</a>.</div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2025</div>
         <div class="milestone-body">
-          <div class="milestone-name">Five years after Floyd: mixed verdicts in the courts</div>
-          <div class="milestone-desc">On May 7, a Memphis jury acquitted three former officers of all state charges in the 2023 death of Tyre Nichols <a class="src" href="https://www.scdag.com/news-releases?offset=1746728026512" target="_blank" rel="noopener">Shelby County DA</a>. On May 15, the Supreme Court ruled in <em>Barnes v. Felix</em> that courts must consider the full circumstances of a police shooting, not just the "moment of threat" <a class="src" href="https://www.supremecourt.gov/opinions/24pdf/23-1239_onjq.pdf" target="_blank" rel="noopener">Supreme Court</a>. On July 21, a judge sentenced ex-officer Brett Hankison to almost three years for the Breonna Taylor raid, rejecting the Justice Department's request for no prison time <a class="src" href="https://apnews.com/article/breonna-taylor-raid-hankison-sentence-4da93877da13f506be42cc1c738cab2b" target="_blank" rel="noopener">AP</a>. In May, Pew found that support for BLM had fallen to 52%, down from 67% in June 2020 <a class="src" href="https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/" target="_blank" rel="noopener">Pew Research Center</a>.</div>
+          <div class="milestone-name" role="heading" aria-level="4">Five years after Floyd: mixed verdicts in the courts</div>
+          <ul class="milestone-desc ms-list"><li>On May 7, a Memphis jury acquitted three former officers of all state charges in the 2023 death of Tyre Nichols <a class="src" href="https://www.scdag.com/news-releases?offset=1746728026512" target="_blank" rel="noopener">Shelby County DA</a>.</li><li>On May 15, the Supreme Court ruled in <em>Barnes v. Felix</em> that courts must consider the full circumstances of a police shooting, not just the "moment of threat" <a class="src" href="https://www.supremecourt.gov/opinions/24pdf/23-1239_onjq.pdf" target="_blank" rel="noopener">Supreme Court</a>.</li><li>On July 21, a judge sentenced ex-officer Brett Hankison to almost three years for the Breonna Taylor raid, rejecting the Justice Department's request for no prison time <a class="src" href="https://apnews.com/article/breonna-taylor-raid-hankison-sentence-4da93877da13f506be42cc1c738cab2b" target="_blank" rel="noopener">AP</a>.</li><li>In May, Pew found that support for BLM had fallen to 52%, down from 67% in June 2020 <a class="src" href="https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/" target="_blank" rel="noopener">Pew Research Center</a>.</li></ul>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2025</div>
         <div class="milestone-body">
-          <div class="milestone-name">The organization under investigation</div>
+          <div class="milestone-name" role="heading" aria-level="4">The organization under investigation</div>
           <div class="milestone-desc">In October 2025, AP reported that the Justice Department was investigating whether leaders in the movement had defrauded donors who gave during the 2020 protests; the Black Lives Matter Global Network Foundation said it was not a target of any federal criminal investigation <a class="src" href="https://apnews.com/article/black-lives-matter-fraud-doj-investigation-trump-371e3277ff3b78bc73d3467c4692c66c" target="_blank" rel="noopener">AP</a>. In November the foundation announced a leadership change <a class="src" href="https://blacklivesmatter.com/black-lives-matter-foundation-announces-leadership-transition-reaffirms-commitment-to-transparency-and-community-investment/" target="_blank" rel="noopener">BLM Foundation</a>. In September Democrats reintroduced the George Floyd Justice in Policing Act (H.R. 5361); it has not moved beyond committee <a class="src" href="https://www.congress.gov/bill/119th-congress/house-bill/5361/all-info" target="_blank" rel="noopener">Congress.gov</a>.</div>
         </div>
       </div>
       <div class="milestone">
         <div class="milestone-year">2026</div>
         <div class="milestone-body">
-          <div class="milestone-name">New cases, old questions</div>
-          <div class="milestone-desc">Mapping Police Violence counted at least 1,314 police killings in 2025, the first decline in six years but still above 1,300 <a class="src" href="https://mappingpoliceviolence.org/files/mpv-year-end-report-2025.pdf" target="_blank" rel="noopener">MPV 2025 report</a>. In January 2026, former deputy Sean Grayson received the maximum 20-year sentence for the second-degree murder of Sonya Massey in Illinois <a class="src" href="https://www.cbsnews.com/chicago/news/sean-grayson-sentencing-sonya-massey-shooting/" target="_blank" rel="noopener">CBS Chicago</a>. In June a Colorado appeals court overturned the paramedics' homicide convictions in the death of Elijah McClain and ordered retrials <a class="src" href="https://www.reuters.com/legal/government/colorado-court-orders-retrial-paramedics-elijah-mcclain-case-2026-06-04/" target="_blank" rel="noopener">Reuters</a>. In July the fatal police shooting of Corey Durell Ruiz, who had wounded an officer with a knife, sparked protests in Madison, Wisconsin <a class="src" href="https://apnews.com/article/police-shooting-madison-knife-protests-listening-session-f4efad72ed0dc5cad6005bb6e4a326dd" target="_blank" rel="noopener">AP</a>. In August, Human Rights Watch reported that federal civil-rights enforcement had been dismantled in large part since January 2025 <a class="src" href="https://www.hrw.org/report/2026/08/13/remedies-abandoned/us-civil-rights-enforcement-under-the-trump-administration" target="_blank" rel="noopener">Human Rights Watch</a>.</div>
+          <div class="milestone-name" role="heading" aria-level="4">New cases, old questions</div>
+          <ul class="milestone-desc ms-list"><li>Mapping Police Violence counted at least 1,314 police killings in 2025, the first decline in six years but still above 1,300 <a class="src" href="https://mappingpoliceviolence.org/files/mpv-year-end-report-2025.pdf" target="_blank" rel="noopener">MPV 2025 report</a>.</li><li>In January 2026, former deputy Sean Grayson received the maximum 20-year sentence for the second-degree murder of Sonya Massey in Illinois <a class="src" href="https://www.cbsnews.com/chicago/news/sean-grayson-sentencing-sonya-massey-shooting/" target="_blank" rel="noopener">CBS Chicago</a>; he died in prison in August <a class="src" href="https://www.cbsnews.com/chicago/news/sean-grayson-former-sangamon-county-deputy-dies-in-prison/" target="_blank" rel="noopener">CBS Chicago</a>.</li><li>In June a Colorado appeals court overturned the paramedics' homicide convictions in the death of Elijah McClain and ordered retrials <a class="src" href="https://www.reuters.com/legal/government/colorado-court-orders-retrial-paramedics-elijah-mcclain-case-2026-06-04/" target="_blank" rel="noopener">Reuters</a>.</li><li>In July the fatal police shooting of Corey Durell Ruiz, who had wounded an officer with a knife, sparked protests in Madison, Wisconsin <a class="src" href="https://apnews.com/article/police-shooting-madison-knife-protests-listening-session-f4efad72ed0dc5cad6005bb6e4a326dd" target="_blank" rel="noopener">AP</a>.</li><li>In August, Human Rights Watch reported that federal civil-rights enforcement had been dismantled in large part since January 2025 <a class="src" href="https://www.hrw.org/report/2026/08/13/remedies-abandoned/us-civil-rights-enforcement-under-the-trump-administration" target="_blank" rel="noopener">Human Rights Watch</a>.</li></ul>
         </div>
       </div>
     </div>
   </div>
 
+  <section class="qc" id="qc-03" aria-label="Quick check 03"></section>
+
   <!-- Political Reactions -->
   <div class="info-section">
-    <div class="info-section-title"><span class="num">04</span> Political Reactions & Consequences</div>
+    <h2 class="info-section-title" id="sec-04" tabindex="-1"><span class="num">04</span> Political Reactions & Consequences</h2>
 
     <!-- Obama -->
     <div style="margin-bottom:1.5rem;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.75rem;">
         <div style="width:10px; height:10px; border-radius:50%; background:#7ab0e0; flex-shrink:0;"></div>
-        <div style="font-size:13px; font-weight:500; color:#7ab0e0; letter-spacing:0.05em;">Under President Obama</div>
+        <div role="heading" aria-level="3" style="font-size:13px; font-weight:500; color:#7ab0e0; letter-spacing:0.05em;">Under President Obama</div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Measure 1</div>
-        <div class="pol-step-title">Consent Decrees</div>
-        <div class="pol-step-body">The Justice Department made extensive use of consent decrees—legally binding, court-supervised agreements, possible under a 1994 federal law <a class="src" href="https://www.law.cornell.edu/uscode/text/34/12601" target="_blank" rel="noopener">34 U.S.C. § 12601</a>—with police departments where its investigators had reported patterns of civil rights violations. A consent decree is a settlement, not a conviction. Courts could monitor and enforce specific reforms—for example, changes to use-of-force policies or officer training. <span class="pol-note">→ What it means for students: this was the strongest legal tool available, because departments were legally obliged to change, not just encouraged.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Consent Decrees</div>
+        <div class="pol-step-body">The Justice Department made extensive use of consent decrees—legally binding, court-supervised agreements, possible under a 1994 federal law <a class="src" href="https://www.law.cornell.edu/uscode/text/34/12601" target="_blank" rel="noopener">34 U.S.C. § 12601</a>—with police departments where its investigators had reported patterns of civil rights violations. A consent decree is a settlement, not a conviction. Courts could monitor and enforce specific reforms—for example, changes to use-of-force policies or officer training. <span class="pol-note">→ Why it matters: this was the strongest legal tool available, because departments were legally obliged to change, not just encouraged.</span></div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Measure 2</div>
-        <div class="pol-step-title">Limiting military equipment transfers</div>
-        <div class="pol-step-body">Obama restricted the Pentagon program (known as the 1033 program) that had been supplying local police forces with surplus military gear. Executive Order 13688 (January 2015) led to a ban on items such as tracked armored vehicles, grenade launchers and large-caliber weapons <a class="src" href="https://obamawhitehouse.archives.gov/blog/2015/05/18/why-president-obama-taking-steps-demilitarize-local-police-forces" target="_blank" rel="noopener">Obama White House archive</a>. <span class="pol-note">→ What it means for students: critics argued that militarizing police had escalated confrontations with civilians, particularly in Black communities. Limiting this was a direct response to scenes like Ferguson.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Limiting military equipment transfers</div>
+        <div class="pol-step-body">Obama restricted the Pentagon program (known as the 1033 program) that had been supplying local police forces with surplus military gear. Executive Order 13688 (January 2015) led to a ban on items such as tracked armored vehicles, grenade launchers and large-caliber weapons <a class="src" href="https://obamawhitehouse.archives.gov/blog/2015/05/18/why-president-obama-taking-steps-demilitarize-local-police-forces" target="_blank" rel="noopener">Obama White House archive</a>. <span class="pol-note">→ Why it matters: critics argued that militarizing police had escalated confrontations with civilians, particularly in Black communities. Limiting this was a direct response to scenes like Ferguson.</span></div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Measure 3</div>
-        <div class="pol-step-title">"Pattern and practice" investigations</div>
-        <div class="pol-step-body">The Justice Department launched federal investigations into police departments where there was evidence of systematic, widespread misconduct—not just individual incidents. Notable investigations targeted departments in Ferguson (report 2015), Baltimore (2016) and Chicago (2017). <span class="pol-note">→ What it means for students: these investigations produced official reports describing patterns of unlawful policing, including racial discrimination. They gave official support to some of BLM's claims, but they were findings by investigators, not court verdicts.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">"Pattern or practice" investigations</div>
+        <div class="pol-step-body">The Justice Department launched federal investigations into police departments where there was evidence of systematic, widespread misconduct—not just individual incidents. Notable investigations targeted departments in Ferguson (report 2015), Baltimore (2016) and Chicago (2017). <span class="pol-note">→ Why it matters: these investigations produced official reports describing patterns of unlawful policing, including racial discrimination. They gave official support to some of BLM's claims, but they were findings by investigators, not court verdicts.</span></div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Limitation</div>
-        <div class="pol-step-title">BLM invited to the White House—but remained critical</div>
-        <div class="pol-step-body">Some BLM activists met with Obama at the White House in February 2016 <a class="src" href="https://www.theguardian.com/us-news/2016/feb/18/black-lives-matter-meet-president-obama-white-house-justice-system" target="_blank" rel="noopener">The Guardian</a>, while a Chicago organizer declined the invitation <a class="src" href="https://www.cnn.com/2016/02/18/politics/obama-civil-rights-leaders-meeting" target="_blank" rel="noopener">CNN</a>. The movement stayed publicly critical: <em>Qualified Immunity</em>—the legal doctrine shielding officers from personal liability—was never abolished, and BLM argued the reforms did not go far enough to address the structural roots of police violence. <span class="pol-note">→ What it means for students: this shows the tension between working within the system and demanding more radical change—a key debate within the movement.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">BLM invited to the White House—but remained critical</div>
+        <div class="pol-step-body">Some BLM activists met with Obama at the White House in February 2016 <a class="src" href="https://www.theguardian.com/us-news/2016/feb/18/black-lives-matter-meet-president-obama-white-house-justice-system" target="_blank" rel="noopener">The Guardian</a>, while a Chicago organizer declined the invitation <a class="src" href="https://www.cnn.com/2016/02/18/politics/obama-civil-rights-leaders-meeting" target="_blank" rel="noopener">CNN</a>. The movement stayed publicly critical: <em>Qualified Immunity</em>—the legal doctrine shielding officers from personal liability—was never abolished, and BLM argued the reforms did not go far enough to address the structural roots of police violence. <span class="pol-note">→ Why it matters: this shows the tension between working within the system and demanding more radical change—a key debate within the movement.</span></div>
       </div>
     </div>
 
@@ -817,31 +922,31 @@ body::before {
     <div style="margin-bottom:1.5rem;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.75rem;">
         <div style="width:10px; height:10px; border-radius:50%; background:#e0a070; flex-shrink:0;"></div>
-        <div style="font-size:13px; font-weight:500; color:#e0a070; letter-spacing:0.05em;">Under President Trump</div>
+        <div role="heading" aria-level="3" style="font-size:13px; font-weight:500; color:#e0a070; letter-spacing:0.05em;">Under President Trump</div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rollback 1</div>
-        <div class="pol-step-title">Consent Decrees restricted</div>
-        <div class="pol-step-body">Attorney General Jeff Sessions ordered a review of existing decrees in 2017 and in November 2018 issued a memo that made new consent decrees with local governments much harder to reach <a class="src" href="https://www.justice.gov/archives/opa/pr/justice-department-releases-memorandum-litigation-guidelines-civil-consent-decrees-and" target="_blank" rel="noopener">U.S. Department of Justice</a>. Existing decrees were not simply cancelled: in Baltimore, a judge approved the agreement in April 2017 despite the Justice Department's objections <a class="src" href="https://apnews.com/general-news-c3a1c6238f9647d7aadf6a3462123a0e" target="_blank" rel="noopener">AP</a>. <span class="pol-note">→ What it means for students: existing agreements continued, but federal pressure for new court-supervised reform became much weaker.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Consent Decrees restricted</div>
+        <div class="pol-step-body">Attorney General Jeff Sessions ordered a review of existing decrees in 2017 and in November 2018 issued a memo that made new consent decrees with local governments much harder to reach <a class="src" href="https://www.justice.gov/archives/opa/pr/justice-department-releases-memorandum-litigation-guidelines-civil-consent-decrees-and" target="_blank" rel="noopener">U.S. Department of Justice</a>. Existing decrees were not simply cancelled: in Baltimore, a judge approved the agreement in April 2017 despite the Justice Department's objections <a class="src" href="https://apnews.com/general-news-c3a1c6238f9647d7aadf6a3462123a0e" target="_blank" rel="noopener">AP</a>. <span class="pol-note">→ Why it matters: existing agreements continued, but federal pressure for new court-supervised reform became much weaker.</span></div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rollback 2</div>
-        <div class="pol-step-title">Military equipment restrictions lifted</div>
-        <div class="pol-step-body">In August 2017 Trump revoked Obama's order with EO 13809 <a class="src" href="https://www.federalregister.gov/executive-order/13809" target="_blank" rel="noopener">Federal Register</a>, allowing local police departments to again receive surplus military hardware from the Pentagon. <span class="pol-note">→ What it means for students: this directly contradicted one of the key symbolic reforms of the Obama era and was seen by BLM as a step backward.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Military equipment restrictions lifted</div>
+        <div class="pol-step-body">In August 2017 Trump revoked Obama's order with EO 13809 <a class="src" href="https://www.federalregister.gov/executive-order/13809" target="_blank" rel="noopener">Federal Register</a>, allowing local police departments to again receive surplus military hardware from the Pentagon. <span class="pol-note">→ Why it matters: this directly contradicted one of the key symbolic reforms of the Obama era and was seen by BLM as a step backward.</span></div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rollback 3</div>
-        <div class="pol-step-title">"Pattern and practice" investigations sharply reduced</div>
-        <div class="pol-step-body">Federal investigations into systemic police misconduct were sharply reduced, but not completely halted: the Civil Rights Division opened just one new investigation <a class="src" href="https://www.lawfaremedia.org/article/pattern-or-practice-investigations-and-police-reform" target="_blank" rel="noopener">Lawfare</a>. <span class="pol-note">→ What it means for students: with so few new investigations, there was much less federal pressure on departments to reform.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">"Pattern or practice" investigations sharply reduced</div>
+        <div class="pol-step-body">Federal investigations into systemic police misconduct were sharply reduced, but not completely halted: the Civil Rights Division opened just one new investigation <a class="src" href="https://www.lawfaremedia.org/article/pattern-or-practice-investigations-and-police-reform" target="_blank" rel="noopener">Lawfare</a>. <span class="pol-note">→ Why it matters: with so few new investigations, there was much less federal pressure on departments to reform.</span></div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rhetoric</div>
-        <div class="pol-step-title">"Law and order"—and Charlottesville</div>
-        <div class="pol-step-body">Trump positioned himself as the "law and order" president and repeatedly criticized BLM. After the violent far-right rally in Charlottesville (2017), his response—saying there were "very fine people, on both sides"—was widely condemned, although in the same statement he said neo-Nazis and white nationalists should be "condemned totally" <a class="src" href="https://www.politifact.com/article/2019/apr/26/context-trumps-very-fine-people-both-sides-remarks/" target="_blank" rel="noopener">PolitiFact transcript</a>. It was criticized as inflaming racial tensions. Counter-movements such as "All Lives Matter" and "Blue Lives Matter" gained momentum in this political climate <a class="src" href="https://www.dictionary.com/culture/politics/blue-lives-matter" target="_blank" rel="noopener">Dictionary.com</a>. <span class="pol-note">→ What it means for students: language and rhetoric matter in politics. Trump's framing cast BLM as a threat to order rather than a legitimate civil rights movement.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">"Law and order"—and Charlottesville</div>
+        <div class="pol-step-body">Trump positioned himself as the "law and order" president and repeatedly criticized BLM. After the violent far-right rally in Charlottesville (2017), his response—saying there were "very fine people, on both sides"—was widely condemned, although in the same statement he said neo-Nazis and white nationalists should be "condemned totally" <a class="src" href="https://www.politifact.com/article/2019/apr/26/context-trumps-very-fine-people-both-sides-remarks/" target="_blank" rel="noopener">PolitiFact transcript</a>. It was criticized as inflaming racial tensions. Counter-movements such as "All Lives Matter" and "Blue Lives Matter" gained momentum in this political climate <a class="src" href="https://www.dictionary.com/culture/politics/blue-lives-matter" target="_blank" rel="noopener">Dictionary.com</a>. <span class="pol-note">→ Why it matters: language and rhetoric matter in politics. Trump's framing cast BLM as a threat to order rather than a legitimate civil rights movement.</span></div>
       </div>
     </div>
 
@@ -849,25 +954,25 @@ body::before {
     <div style="margin-bottom:1.5rem;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.75rem;">
         <div style="width:10px; height:10px; border-radius:50%; background:#7ab0e0; flex-shrink:0;"></div>
-        <div style="font-size:13px; font-weight:500; color:#7ab0e0; letter-spacing:0.05em;">Under President Biden (2021–2025)</div>
+        <div role="heading" aria-level="3" style="font-size:13px; font-weight:500; color:#7ab0e0; letter-spacing:0.05em;">Under President Biden (2021–2025)</div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Measure 1</div>
-        <div class="pol-step-title">Executive Order 14074—"Advancing Effective, Accountable Policing"</div>
-        <div class="pol-step-body">Signed on May 25, 2022, the second anniversary of George Floyd's death. The order required federal agencies to restrict chokeholds and no-knock warrants, strengthen use-of-force policies, and create a national database of misconduct for federal law enforcement. States and local police were encouraged—but not required—to follow. <span class="pol-note">→ What it means for students: the executive order could only bind federal agencies. Binding nationwide rules for state and local police would generally need legislation, and the George Floyd Act did not become law.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Executive Order 14074—"Advancing Effective, Accountable Policing"</div>
+        <div class="pol-step-body">Signed on May 25, 2022, the second anniversary of George Floyd's death. The order required federal agencies to restrict chokeholds and no-knock warrants, strengthen use-of-force policies, and create a national database of misconduct for federal law enforcement. States and local police were encouraged—but not required—to follow. <span class="pol-note">→ Why it matters: the executive order could only bind federal agencies. Binding nationwide rules for state and local police would generally need legislation, and the George Floyd Act did not become law.</span></div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Measure 2</div>
-        <div class="pol-step-title">"Pattern and practice" investigations resumed</div>
-        <div class="pol-step-body">The Justice Department under Attorney General Merrick Garland returned to regular use of these investigations, which had been sharply reduced under Trump <a class="src" href="https://www.lawfaremedia.org/article/pattern-or-practice-investigations-and-police-reform" target="_blank" rel="noopener">Lawfare</a>. New investigations were opened into departments including Minneapolis (where Floyd was killed), Louisville (where Breonna Taylor was killed), and Phoenix. <span class="pol-note">→ What it means for students: this reversed the first-term reduction and put systemic police misconduct back on the federal agenda.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">"Pattern or practice" investigations resumed</div>
+        <div class="pol-step-body">The Justice Department under Attorney General Merrick Garland returned to regular use of these investigations, which had been sharply reduced under Trump <a class="src" href="https://www.lawfaremedia.org/article/pattern-or-practice-investigations-and-police-reform" target="_blank" rel="noopener">Lawfare</a>. New investigations were opened into departments including Minneapolis (where Floyd was killed), Louisville (where Breonna Taylor was killed), and Phoenix. <span class="pol-note">→ Why it matters: this reversed the first-term reduction and put systemic police misconduct back on the federal agenda.</span></div>
       </div>
 
       <div class="pol-step">
         <div class="pol-step-tag">Limitation</div>
-        <div class="pol-step-title">The George Floyd Justice in Policing Act did not become law</div>
-        <div class="pol-step-body">H.R. 1280, a far-reaching reform bill, passed the House in March 2021 but never received a Senate vote; bipartisan talks ended without a deal in September 2021 <a class="src" href="https://apnews.com/article/george-floyd-south-carolina-tim-scott-cory-booker-0fd57e41804f822bd616815a843daa2d" target="_blank" rel="noopener">AP</a>. It would have restricted qualified immunity, banned chokeholds, and created a national misconduct registry for all police. <span class="pol-note">→ What it means for students: this particular bill did not become law, although it had passed the House. That does not prove that federal reform through Congress is impossible. Biden then used an executive order, which a later president can revoke.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">The George Floyd Justice in Policing Act did not become law</div>
+        <div class="pol-step-body">H.R. 1280, a far-reaching reform bill, passed the House in March 2021 but never received a Senate vote; bipartisan talks ended without a deal in September 2021 <a class="src" href="https://apnews.com/article/george-floyd-south-carolina-tim-scott-cory-booker-0fd57e41804f822bd616815a843daa2d" target="_blank" rel="noopener">AP</a>. It would have restricted qualified immunity, banned chokeholds, and created a national misconduct registry for all police. <span class="pol-note">→ Why it matters: this particular bill did not become law, although it had passed the House. That does not prove that federal reform through Congress is impossible. Biden then used an executive order, which a later president can revoke.</span></div>
       </div>
     </div>
 
@@ -875,25 +980,25 @@ body::before {
     <div style="margin-bottom:1.5rem;">
       <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.75rem;">
         <div style="width:10px; height:10px; border-radius:50%; background:#e0a070; flex-shrink:0;"></div>
-        <div style="font-size:13px; font-weight:500; color:#e0a070; letter-spacing:0.05em;">Under President Trump (second term, from January 2025)</div>
+        <div role="heading" aria-level="3" style="font-size:13px; font-weight:500; color:#e0a070; letter-spacing:0.05em;">Under President Trump (second term, from January 2025)</div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rollback 1</div>
-        <div class="pol-step-title">Biden's policing order rescinded</div>
-        <div class="pol-step-body">On January 20, 2025, in the first hours of his second term, Trump signed Executive Order 14148, which expressly revoked Biden's Executive Order 14074 on policing. The order's rules on chokeholds and use of force therefore lost their basis in a presidential order, and its misconduct database was deactivated <a class="src" href="https://www.congress.gov/crs-product/IN12515" target="_blank" rel="noopener">Congressional Research Service</a>. <span class="pol-note">→ What it means for students: this demonstrates the fragility of reform through executive order. An order signed by one president can be revoked by the next, even on the first day.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Biden's policing order rescinded</div>
+        <div class="pol-step-body">On January 20, 2025, in the first hours of his second term, Trump signed Executive Order 14148, which expressly revoked Biden's Executive Order 14074 on policing. The order's rules on chokeholds and use of force therefore lost their basis in a presidential order, and its misconduct database was deactivated <a class="src" href="https://www.congress.gov/crs-product/IN12515" target="_blank" rel="noopener">Congressional Research Service</a>. <span class="pol-note">→ Why it matters: this demonstrates the fragility of reform through executive order. An order signed by one president can be revoked by the next, even on the first day.</span></div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rollback 2</div>
-        <div class="pol-step-title">Federal DEI programs ordered to close</div>
-        <div class="pol-step-body">Also on January 20, 2025, Trump signed EO 14151 ("Ending Radical and Wasteful Government DEI Programs and Preferencing"), ordering the closure of Diversity, Equity and Inclusion offices within the federal government <a class="src" href="https://www.federalregister.gov/documents/2025/01/29/2025-01953/ending-radical-and-wasteful-government-dei-programs-and-preferencing" target="_blank" rel="noopener">Federal Register</a>. Some commentators interpret this as part of a wider conservative backlash against the anti-racism movement of 2020 <a class="src" href="https://www.politico.com/news/2025/02/08/trump-dei-diversity-federal-workers-00203254" target="_blank" rel="noopener">Politico</a>. <span class="pol-note">→ What it means for students: the link between the DEI order and BLM is an interpretation, not an established fact. When you use it in an argument, say whose view it is and give evidence for it.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">Federal DEI programs ordered to close</div>
+        <div class="pol-step-body">Also on January 20, 2025, Trump signed EO 14151 ("Ending Radical and Wasteful Government DEI Programs and Preferencing"), ordering the closure of Diversity, Equity and Inclusion offices within the federal government <a class="src" href="https://www.federalregister.gov/documents/2025/01/29/2025-01953/ending-radical-and-wasteful-government-dei-programs-and-preferencing" target="_blank" rel="noopener">Federal Register</a>. Some commentators interpret this as part of a wider conservative backlash against the anti-racism movement of 2020 <a class="src" href="https://www.politico.com/news/2025/02/08/trump-dei-diversity-federal-workers-00203254" target="_blank" rel="noopener">Politico</a>. <span class="pol-note">→ Why it matters: the link between the DEI order and BLM is an interpretation, not an established fact. When you use it in an argument, say whose view it is and give evidence for it.</span></div>
       </div>
 
       <div class="pol-step pol-step-red">
         <div class="pol-step-tag" style="background:rgba(192,80,80,0.15); color:#e09090; border-color:rgba(192,80,80,0.3);">Rollback 3</div>
-        <div class="pol-step-title">"Pattern and practice" cases dropped</div>
-        <div class="pol-step-body">In January 2025 the new Justice Department leadership froze civil rights litigation <a class="src" href="https://apnews.com/article/civil-rights-division-justice-department-trump-2dcb45cca7c9c9cdaea78282d4279c35" target="_blank" rel="noopener">AP</a>. By February the national misconduct database for federal officers had been deactivated <a class="src" href="https://www.congress.gov/crs-product/IN12515" target="_blank" rel="noopener">Congressional Research Service</a>. On May 21, 2025, the Justice Department announced that it would drop its suits against Minneapolis and Louisville, close the investigations and retract findings against Phoenix, Trenton, Memphis, Mount Vernon, Oklahoma City and the Louisiana State Police <a class="src" href="https://www.justice.gov/opa/pr/us-department-justices-civil-rights-division-dismisses-biden-era-police-investigations-and" target="_blank" rel="noopener">U.S. Department of Justice</a>. <span class="pol-note">→ What it means for students: during Trump's first term, use of this reform tool was sharply reduced; during his second, the federal government went further and withdrew existing cases and findings. State action can continue: Minneapolis is still bound by a court-enforced agreement with the state of Minnesota <a class="src" href="https://www.mprnews.org/story/2026/06/30/aclu-report-finds-minneapolis-police-continued-excessive-force-before-doj-dropped-oversight" target="_blank" rel="noopener">MPR News</a>.</span></div>
+        <div class="pol-step-title" role="heading" aria-level="4">"Pattern or practice" cases dropped</div>
+        <div class="pol-step-body">In January 2025 the new Justice Department leadership froze civil rights litigation <a class="src" href="https://apnews.com/article/civil-rights-division-justice-department-trump-2dcb45cca7c9c9cdaea78282d4279c35" target="_blank" rel="noopener">AP</a>. By February the national misconduct database for federal officers had been deactivated <a class="src" href="https://www.congress.gov/crs-product/IN12515" target="_blank" rel="noopener">Congressional Research Service</a>. On May 21, 2025, the Justice Department announced that it would drop its suits against Minneapolis and Louisville, close the investigations and retract findings against Phoenix, Trenton, Memphis, Mount Vernon, Oklahoma City and the Louisiana State Police <a class="src" href="https://www.justice.gov/opa/pr/us-department-justices-civil-rights-division-dismisses-biden-era-police-investigations-and" target="_blank" rel="noopener">U.S. Department of Justice</a>. <span class="pol-note">→ Why it matters: during Trump's first term, use of this reform tool was sharply reduced; during his second, the federal government went further and withdrew existing cases and findings. State action can continue: Minneapolis is still bound by a court-enforced agreement with the state of Minnesota <a class="src" href="https://www.mprnews.org/story/2026/06/30/aclu-report-finds-minneapolis-police-continued-excessive-force-before-doj-dropped-oversight" target="_blank" rel="noopener">MPR News</a>.</span></div>
       </div>
     </div>
 
@@ -904,9 +1009,11 @@ body::before {
     </div>
   </div>
 
+  <section class="qc" id="qc-04" aria-label="Quick check 04"></section>
+
   <!-- Significance -->
   <div class="info-section">
-    <div class="info-section-title"><span class="num">05</span> Significance Today</div>
+    <h2 class="info-section-title" id="sec-05" tabindex="-1"><span class="num">05</span> Significance Today</h2>
     <p class="info-body">In 2020, people from diverse backgrounds joined protests around the world, demanding systemic change. BLM made innovative use of social media for political organizing <a class="src" href="https://www.pewresearch.org/internet/2023/06/29/blacklivesmatter-turns-10/" target="_blank" rel="noopener">Pew Research Center</a>, and the 2020 protests may have been the largest movement in U.S. history <a class="src" href="https://www.nytimes.com/interactive/2020/07/03/us/george-floyd-protests-crowd-size.html" target="_blank" rel="noopener">New York Times</a>.</p>
     <p class="info-body">More than six years after Floyd's death, the picture is mixed. The Chauvin verdict showed that conviction of a police officer is possible. The George Floyd Justice in Policing Act passed the House in 2021 but did not become law, which shows how difficult it was to find a Senate majority for this particular bill. Executive action proved reversible: Biden's policing order of 2022 was rescinded by Trump on his first day back in office in January 2025. On the same day he ordered federal DEI programs to be closed, which some commentators interpret as part of a backlash against the 2020 protests <a class="src" href="https://www.politico.com/news/2025/02/08/trump-dei-diversity-federal-workers-00203254" target="_blank" rel="noopener">Politico</a>. Public opinion has also cooled: in 2025, 72% of Americans said the focus on race after 2020 had not led to changes that improved Black people's lives <a class="src" href="https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/" target="_blank" rel="noopener">Pew Research Center</a>.</p>
     <p class="info-body">The underlying tension the movement named—between the American ideals of equality and the realities of policing, incarceration and racial wealth gaps—has not been resolved. It is this unresolved tension that makes BLM a central reference point for the question at the heart of this course: <em>whom do the founding promises of "life, liberty and the pursuit of happiness" actually include?</em></p>
@@ -914,7 +1021,7 @@ body::before {
 
   <!-- Criticism -->
   <div class="info-section">
-    <div class="info-section-title"><span class="num">06</span> Criticism and Debate</div>
+    <h2 class="info-section-title" id="sec-06" tabindex="-1"><span class="num">06</span> Criticism and Debate</h2>
     <p class="info-body">BLM has always been contested, and evaluating criticism is part of understanding it. Critics and supporters often disagree about the same facts, so the key debates are presented here side by side.</p>
     <div class="political-grid">
       <div class="pol-card"><div class="pol-card-name">Protest and violence</div><p>Critics point to arson and looting in 2020, which caused an estimated $1–2 billion in insured losses—the costliest civil disorder in U.S. insurance history <a class="src" href="https://www.axios.com/2020/09/16/riots-cost-property-damage" target="_blank" rel="noopener">Axios</a>. Supporters reply that 94% of more than 10,000 BLM-linked demonstrations involved no violence or property damage <a class="src" href="https://acleddata.com/press/us-crisis-monitor-releases-full-data-2020" target="_blank" rel="noopener">ACLED</a>.</p></div>
@@ -925,8 +1032,16 @@ body::before {
     <p class="info-body" style="margin-top:1rem;">→ For students: when you evaluate BLM, distinguish between the slogan, the decentralized movement, and the formal organization—criticism of one does not automatically apply to the others.</p>
   </div>
 
+  <section class="qc" id="qc-06" aria-label="Quick check 06"></section>
+
+  <div class="info-section">
+    <h2 class="info-section-title" id="sec-07" tabindex="-1"><span class="num">07</span> The Big Picture</h2>
+    <p class="info-body">The map brings the four parts of the topic together. Explain each branch in your own words before you go on.</p>
+    <div class="map"><div class="map-c">Black Lives Matter</div><div class="map-g"><div class="map-b am"><h3>Origins<span>The movement</span></h3><ul><li><b>Trigger:</b> the death of Trayvon Martin (2012) and the acquittal of George Zimmerman (2013)</li><li><b>Founders:</b> Garza’s post, Cullors’s hashtag, Tometi’s platforms</li><li><b>Structure:</b> decentralized, with many local groups</li></ul></div><div class="map-b rd"><h3>Key Cases<span>What drove the protests</span></h3><ul><li><b>2014:</b> Eric Garner and Michael Brown</li><li><b>2020:</b> George Floyd, Ahmaud Arbery, and Breonna Taylor</li><li><b>2021:</b> the Chauvin verdict, a rare conviction</li></ul></div><div class="map-b bl"><h3>Politics and Law<span>Reform and rollback</span></h3><ul><li><b>Obama:</b> consent decrees and limits on military equipment</li><li><b>Trump:</b> rollbacks from 2017 and again from 2025</li><li><b>Biden:</b> an executive order, signed in 2022 and revoked in 2025</li><li><b>Congress:</b> the George Floyd Act passed the House and stalled in the Senate</li></ul></div><div class="map-b gr"><h3>Debate<span>What remains contested</span></h3><ul><li><b>Support:</b> 67% in June 2020, 52% in 2025</li><li><b>Protests:</b> 94% without violence or damage, but $1–2 billion in insured losses</li><li><b>“Defund the police”:</b> a call to redirect money, often understood as abolition</li><li><b>Open question:</b> Does equality exist in ideals only or also in everyday life?</li></ul></div></div></div>
+  </div>
+
   <div style="text-align:center; margin-top:2.5rem;">
-    <button class="btn primary" onclick="switchTab('quiz', document.querySelectorAll('.nav-tab')[3])">Take the Quiz →</button>
+    <button class="btn primary" onclick="goTab('quiz','quiz-h')">Take the Quiz →</button>
   </div>
 
   <footer class="site-footer">
@@ -963,7 +1078,7 @@ body::before {
   </div>
 
   <div class="fsec">
-    <div class="fsec-title"><span class="ftag">Legal</span> Why Officers Rarely Face Charges</div>
+    <div class="fsec-title" role="heading" aria-level="2"><span class="ftag">Legal</span> Why Officers Rarely Face Charges</div>
     <div class="fcard">
       <div class="ficon">🛡️</div>
       <div>
@@ -995,7 +1110,7 @@ body::before {
   </div>
 
   <div class="fsec">
-    <div class="fsec-title"><span class="ftag">Context</span> The Cases in Detail</div>
+    <div class="fsec-title" role="heading" aria-level="2"><span class="ftag">Context</span> The Cases in Detail</div>
     <div class="fcard">
       <div class="ficon">🎓</div>
       <div>
@@ -1034,7 +1149,7 @@ body::before {
   </div>
 
   <div class="fsec">
-    <div class="fsec-title"><span class="ftag">Sources</span> Where the Data Comes From</div>
+    <div class="fsec-title" role="heading" aria-level="2"><span class="ftag">Sources</span> Where the Data Comes From</div>
     <ul class="src-list">
       <li>Police killings: <a href="https://mappingpoliceviolence.org/files/mpv-year-end-report-2025.pdf" target="_blank" rel="noopener">Mapping Police Violence, 2025 report</a>; <a href="https://www.theguardian.com/us-news/2024/jan/08/2023-us-police-violence-increase-record-deadliest-year-decade" target="_blank" rel="noopener">The Guardian, 2024</a></li>
       <li>Public opinion: <a href="https://www.pewresearch.org/race-and-ethnicity/2025/05/07/views-of-race-policing-and-black-lives-matter-in-the-5-years-since-george-floyds-killing/" target="_blank" rel="noopener">Pew Research Center, May 2025</a>; <a href="https://www.pewresearch.org/politics/2020/07/09/majority-of-public-favors-giving-civilians-the-power-to-sue-police-officers-for-misconduct/" target="_blank" rel="noopener">Pew Research Center, July 2020</a></li>
@@ -1047,7 +1162,7 @@ body::before {
   </div>
 
   <div style="text-align:center; margin-top:2rem;">
-    <button class="btn primary" onclick="switchTab('quiz', document.querySelectorAll('.nav-tab')[3])">Take the Quiz →</button>
+    <button class="btn primary" onclick="goTab('quiz','quiz-h')">Take the Quiz →</button>
   </div>
 </div>
 
@@ -1055,23 +1170,24 @@ body::before {
 <div class="page" id="tab-vocab">
   <div class="sec-header">
     <div class="eyebrow">Words for the Topic · English–English</div>
-    <h1>Vocabulary<br><em>Practice</em></h1>
+    <h1>Vocabulary<br><em>and Glossary</em></h1>
     <div class="header-meta">
       <span>16 core expressions</span>
       <span>8 to go deeper</span>
+      <span>18 key terms</span>
       <span>Advanced level</span>
     </div>
   </div>
 
   <section class="v-block">
-    <div class="info-section-title"><span class="num">01</span> Learn</div>
+    <h2 class="info-section-title" id="voc-01" tabindex="-1"><span class="num">01</span> Learn</h2>
     <p class="v-lead">Read the expression and explain it in your own words. Then turn the card to compare.</p>
     <div class="v-row" id="v-filter" role="group" aria-label="Choose a topic field"></div>
     <div class="v-cards" id="v-cards"></div>
   </section>
 
   <section class="v-block">
-    <div class="info-section-title"><span class="num">02</span> Use It</div>
+    <h2 class="info-section-title" id="voc-02" tabindex="-1"><span class="num">02</span> Use It</h2>
     <p class="v-lead">Type the missing word in the correct form. The rest of the sentence tells you what is needed.</p>
     <div class="v-compare">
       <div class="v-panel"><h3>Criminal case</h3><p>The state accuses a person of a crime. The person faces <em>criminal charges</em>. The jury reaches a <em>verdict</em>: the person is convicted or acquitted.</p></div>
@@ -1081,9 +1197,36 @@ body::before {
   </section>
 
   <section class="v-block">
-    <div class="info-section-title"><span class="num">03</span> Go Deeper</div>
+    <h2 class="info-section-title" id="voc-03" tabindex="-1"><span class="num">03</span> Go Deeper</h2>
     <p class="v-lead">Eight expressions from the texts on this page. Here it is enough to understand them. Work out their meaning from the context.</p>
     <div class="v-panel" id="v-deep"></div>
+  </section>
+
+  <section class="v-block">
+    <h2 class="info-section-title" id="voc-04" tabindex="-1"><span class="num">04</span> Glossary</h2>
+    <p class="v-lead">Key terms from law, policing, and politics. Say what the term means before you open it.</p>
+    <h3 class="gl-field">Law and Courts</h3>
+    <details class="gl" id="gl-0"><summary>consent decree</summary><div><p>A legally binding agreement that settles a civil case. A court supervises whether a police department carries out the reforms it has agreed to.</p><p class="gl-ex">Example: The Obama administration used consent decrees as its strongest tool for reform.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-1"><summary>manslaughter</summary><div><p>An unlawful killing that the law treats as less serious than murder, for example because it resulted from extreme carelessness.</p><p class="gl-ex">Example: One of the three counts against Derek Chauvin was second-degree manslaughter.</p><button type="button" class="bd-go" onclick="goSec('sec-03')">On this page: Overview 03 →</button></div></details>
+    <details class="gl" id="gl-2"><summary>qualified immunity</summary><div><p>A legal doctrine that protects officials, including police officers, from paying damages in civil lawsuits unless they violated a clearly established right. Criminal charges remain possible.</p><p class="gl-ex">Example: Critics say the doctrine makes it very hard to hold officers accountable in civil court.</p><button type="button" class="bd-go" onclick="goTab('facts')">On this page: Facts &amp; Data →</button></div></details>
+    <details class="gl" id="gl-3"><summary>second-degree murder</summary><div><p>A killing that counts as murder but is less serious than first-degree murder, usually because it was not planned. The exact definition differs from state to state.</p><p class="gl-ex">Example: Derek Chauvin was found guilty of second-degree unintentional murder.</p><button type="button" class="bd-go" onclick="goSec('sec-03')">On this page: Overview 03 →</button></div></details>
+    <details class="gl" id="gl-4"><summary>third-degree murder</summary><div><p>A category that exists in only a few states. In Minnesota it covers causing a death through an extremely dangerous act, without the intention to kill.</p><p class="gl-ex">Example: It was the second of the three counts against Derek Chauvin.</p><button type="button" class="bd-go" onclick="goSec('sec-03')">On this page: Overview 03 →</button></div></details>
+    <h3 class="gl-field">Policing</h3>
+    <details class="gl" id="gl-5"><summary>1033 program</summary><div><p>A federal program through which the Pentagon passes on surplus military equipment to local police.</p><p class="gl-ex">Example: Obama restricted the program, and Trump lifted the restrictions in 2017.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-6"><summary>chokehold</summary><div><p>A hold around a person’s neck that can stop breathing or the flow of blood to the brain.</p><p class="gl-ex">Example: Eric Garner died in 2014 after an officer used a chokehold.</p><button type="button" class="bd-go" onclick="goSec('sec-03')">On this page: Overview 03 →</button></div></details>
+    <details class="gl" id="gl-7"><summary>misconduct registry</summary><div><p>A database that records officers who broke the rules, so that they cannot simply move to another police department.</p><p class="gl-ex">Example: The George Floyd Justice in Policing Act would have created a national misconduct registry.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-8"><summary>no-knock warrant</summary><div><p>A court order that allows police to enter a home without knocking or announcing themselves first.</p><p class="gl-ex">Example: Biden’s executive order restricted no-knock warrants at the federal level.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-9"><summary>pattern-or-practice investigation</summary><div><p>A federal investigation into whether a whole police department regularly violates people’s rights. It looks at the system, not at one officer.</p><p class="gl-ex">Example: The Justice Department opened such investigations in Ferguson, Baltimore, and Chicago.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-10"><summary>police union contract</summary><div><p>An agreement between a city and its police union. It can also set rules for how officers may be questioned and disciplined.</p><p class="gl-ex">Example: A study of 178 contracts found many provisions that make discipline more difficult.</p><button type="button" class="bd-go" onclick="goTab('facts')">On this page: Facts &amp; Data →</button></div></details>
+    <h3 class="gl-field">Politics</h3>
+    <details class="gl" id="gl-11"><summary>attorney general</summary><div><p>The head of the U.S. Department of Justice.</p><p class="gl-ex">Example: Attorney General Jeff Sessions limited the use of consent decrees in 2018.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-12"><summary>Civil Rights Division</summary><div><p>The part of the Justice Department that enforces laws against discrimination and can investigate police departments.</p><p class="gl-ex">Example: During Trump’s first term, it opened just one new investigation into a police department.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-13"><summary>DEI</summary><div><p>Short for diversity, equity, and inclusion: programs meant to give people from different backgrounds fair opportunities in schools, companies, and public offices.</p><p class="gl-ex">Example: In January 2025 Trump ordered federal DEI programs to be closed.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-14"><summary>executive order</summary><div><p>An instruction from the president to federal agencies. It does not need a vote in Congress, and a later president can revoke it.</p><p class="gl-ex">Example: Biden signed his policing order in 2022, and Trump revoked it in 2025.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-15"><summary>National Guard</summary><div><p>Military reserve units in every state. Governors can call them up in emergencies or during unrest.</p><p class="gl-ex">Example: The National Guard was sent to Ferguson in August 2014.</p><button type="button" class="bd-go" onclick="goSec('sec-03')">On this page: Overview 03 →</button></div></details>
+    <h3 class="gl-field">The Movement</h3>
+    <details class="gl" id="gl-16"><summary>“All Lives Matter” and “Blue Lives Matter”</summary><div><p>Two slogans used in response to BLM. The first is criticized for ignoring the specific problem that BLM names. The second expresses support for police officers.</p><p class="gl-ex">Example: Both slogans gained momentum during Trump’s first term.</p><button type="button" class="bd-go" onclick="goSec('sec-04')">On this page: Overview 04 →</button></div></details>
+    <details class="gl" id="gl-17"><summary>decentralized movement</summary><div><p>A movement without one leader or headquarters. Local groups act and speak for themselves.</p><p class="gl-ex">Example: One BLM chapter does not speak for the whole movement.</p><button type="button" class="bd-go" onclick="goSec('sec-06')">On this page: Overview 06 →</button></div></details>
   </section>
 </div>
 
@@ -1093,11 +1236,16 @@ body::before {
     <div class="eyebrow">Knowledge Check · Advanced Level</div>
     <h1>Test Your<br><em>Knowledge</em></h1>
     <div class="header-meta">
+      <span>6 claims</span>
       <span>24 questions</span>
-      <span>Multiple choice</span>
-      <span>BLM—key facts</span>
     </div>
   </div>
+  <section class="v-block">
+    <h2 class="info-section-title" id="claims-h" tabindex="-1"><span class="num">01</span> Check the Claim</h2>
+    <p class="v-lead">Read each claim and look for evidence on this page. Note the evidence, then decide: Is the claim supported, false, or misleading? A misleading claim contains something true but gives a wrong impression.</p>
+    <div class="v-panel" id="claims"></div>
+  </section>
+  <h2 class="info-section-title" id="quiz-h" tabindex="-1"><span class="num">02</span> Quiz</h2>
   <div id="quiz-app"></div>
 </div>
 
@@ -1108,8 +1256,130 @@ function switchTab(id, btn) {
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
   btn.classList.add('active');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.contains('active') ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+  document.querySelector('.to-top').classList.toggle('on-info', id === 'info');
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
+
+
+/* ─── ORIENTATION ─── */
+function goSec(id) {
+  const el = document.getElementById(id);
+  if (!document.getElementById('tab-info').classList.contains('active')) switchTab('info', document.querySelectorAll('.nav-tab')[0]);
+  el.scrollIntoView({ block: 'start', behavior: 'instant' });
+  el.focus({ preventScroll: true });
+  return false;
+}
+document.querySelectorAll('.nav-tab')[0].setAttribute('aria-current', 'page');
+document.querySelector('.to-top') && document.querySelector('.to-top').classList.add('on-info');
+window.addEventListener('scroll', () => {
+  const b = document.querySelector('.to-top');
+  if (b) b.classList.toggle('show', b.classList.contains('on-info') && window.scrollY > 1200);
+}, { passive: true });
+
+/* ─── QUIZ: REVISION BY TOPIC ─── */
+const Q_GROUPS = [
+  { name: 'Origins and founders', sec: ['Origins', 'Founders'], go: "goSec('sec-02')", to: 'Overview 02' },
+  { name: 'Key cases', sec: ['Key Cases', 'Verdict'], go: "goSec('sec-03')", to: 'Overview 03' },
+  { name: 'Politics and reform', sec: ['Political Reactions', 'Executive Action', 'Federal Reform', 'Demands', '2025–2026'], go: "goSec('sec-04')", to: 'Overview 04' },
+  { name: 'Facts and law', sec: ['Facts & Law', 'Statistics'], go: "switchTab('facts', document.querySelectorAll('.nav-tab')[1])", to: 'Facts & Data' },
+  { name: 'Significance and criticism', sec: ['Significance', 'Criticism'], go: "goSec('sec-05')", to: 'Overview 05–06' }
+];
+function topicBreakdown() {
+  const rows = Q_GROUPS.map(g => {
+    let t = 0, ok = 0;
+    questions.forEach((q, i) => { if (g.sec.includes(q.section)) { t++; if (qs.selected[i] === q.ans) ok++; } });
+    const weak = ok / t < 0.6;
+    return `<li class="${weak ? 'weak' : ''}"><span class="bd-name">${g.name}</span><span class="bd-num">${ok} of ${t}</span>${weak ? `<button type="button" class="bd-go" onclick="${g.go}">Read again: ${g.to} →</button>` : (ok / t >= 0.8 ? '<span class="bd-ok">✓ Secure</span>' : '<span class="bd-mid">On the way</span>')}</li>`;
+  }).join('');
+  return `<div class="bd"><h2>Your result by topic</h2><ul>${rows}</ul></div>`;
+}
+function quizFocus(sel) { setTimeout(() => { const e = document.querySelector('#quiz-app ' + sel); if (e) e.focus({ preventScroll: true }); }, 60); }
+
+
+/* ─── LEARNING PATH, QUICK CHECKS, CLAIMS, TERMS ─── */
+const TAB_IX = { info: 0, facts: 1, vocab: 2, quiz: 3 };
+function goTab(id, target) {
+  switchTab(id, document.querySelectorAll('.nav-tab')[TAB_IX[id]]);
+  const el = target && document.getElementById(target);
+  if (el) { el.scrollIntoView({ block: 'start', behavior: 'instant' }); el.focus({ preventScroll: true }); }
+}
+const P_KEYS = ['qc', 'voc', 'cl', 'quiz'];
+let pDone = {};
+try { pDone = JSON.parse(sessionStorage.getItem('blm-path') || '{}'); } catch (e) {}
+function pShow() { P_KEYS.forEach(k => { const li = document.getElementById('p-' + k); li.classList.toggle('done', !!pDone[k]); }); }
+function pMark(k) { pDone[k] = 1; try { sessionStorage.setItem('blm-path', JSON.stringify(pDone)); } catch (e) {} pShow(); }
+
+const QC = {"02": [["What turned a personal Facebook post into a movement?", ["A speech in Congress made it known nationwide", "Cullors added a hashtag and Tometi set up online platforms", "A television network invited Garza to an interview", "The Justice Department responded to it in public"], 1, "Three people contributed three things: Garza’s words, Cullors’s hashtag, and Tometi’s platforms."], ["What does the phrase “a love letter to Black people” tell you about the original post?", ["It was mainly written to attack the jury", "It was meant to win votes in an election", "It was written to raise money for a court case", "It was meant to affirm the value of Black lives"], 3, "The post reacted to the acquittal, but its message was addressed to Black people: “Our lives matter.”"]], "03": [["Why was the Chauvin verdict seen as a landmark?", ["Convictions for killings on duty are very rare", "It was the first trial of a police officer", "It led Congress to pass a reform law", "It brought the protests to an immediate end"], 0, "About 4% of fatal police encounters lead to charges, and convictions are rarer still."], ["Why could Trump cancel Biden’s policing reform on his first day in office?", ["The Supreme Court had ruled against it", "Congress had already voted to end it", "It was an executive order and not a law", "It had been limited to one term from the start"], 2, "A president can revoke an earlier president’s order without a vote in Congress. A law would have to be repealed."], ["What do the court cases of 2025 and 2026 show when you take them together?", ["Officers are now convicted in most cases", "The outcomes differ strongly from case to case", "Juries no longer take part in such cases", "Appeals courts confirm every conviction"], 1, "There were acquittals, prison sentences, and overturned convictions. One verdict alone does not show a trend."]], "04": [["Why was a consent decree stronger than a recommendation?", ["It could send individual officers to prison", "It was a law passed by Congress", "It applied to every police department", "A court could monitor and enforce it"], 3, "A consent decree is a court-supervised agreement with one department. The department is legally obliged to act."], ["What do the policy changes from Obama to Trump’s second term show?", ["Reform by presidential action can be reversed", "Each president continued the previous policy", "Police reform was decided by the courts alone", "Local police had to follow every federal order"], 0, "Orders were signed and revoked in turn. Lasting national rules would generally need legislation."], ["The page calls the link between the DEI order and BLM an interpretation. What does this mean for your own writing?", ["Leave the link out of your text completely", "Present the link as a proven fact", "Say whose view it is and give evidence for it", "Quote the order without any comment"], 2, "An interpretation can be a strong argument if you name its source and support it."]], "06": [["Critics and supporters both cite figures on the 2020 protests. How can both be right?", ["One side must have invented its figures", "The figures measure different things", "The figures come from different countries", "The figures refer to different years"], 1, "94% describes how many events involved no violence or damage. $1–2 billion describes the insured losses."], ["Why does criticism of the foundation not automatically apply to the movement?", ["The foundation was closed in 2021", "The movement has its own president", "The foundation has nothing to do with BLM", "The foundation is only one organization"], 3, "BLM is a slogan, a decentralized movement, and a formal organization. Say which one you mean."], ["What is the main criticism of the slogan “Defund the police”?", ["It alarmed people who want policing", "It was invented by the police", "It was never used at a protest", "It only refers to prisons"], 0, "In June 2020 only 25% of Americans wanted local police spending cut. Defenders say the slogan started a necessary debate."]]};
+const qcState = {};
+Object.keys(QC).forEach(k => { qcState[k] = QC[k].map(() => null); });
+function qcRender(k) {
+  const st = qcState[k], n = st.filter(x => x !== null).length, ok = st.filter((x, i) => x === QC[k][i][2]).length;
+  document.getElementById('qc-' + k).innerHTML = `<h3>Quick Check</h3><p class="qc-lead">Answer from memory. Read the section again if you are unsure.</p>` + QC[k].map((q, i) => {
+    const a = st[i];
+    return `<div class="qc-q"><p id="qc-${k}-${i}">${q[0]}</p><div class="options" role="group" aria-labelledby="qc-${k}-${i}">${q[1].map((o, j) =>
+      `<button type="button" class="opt${a === null ? '' : j === q[2] ? ' reveal-correct' : j === a ? ' wrong' : ''}" ${a === null ? '' : 'disabled'} onclick="qcPick('${k}',${i},${j})"><span class="opt-letter">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>${
+      a === null ? '' : `<div class="feedback ${a === q[2] ? 'correct' : 'wrong'}" role="status" tabindex="-1"><strong>${a === q[2] ? '✓ Correct!' : '✗ Not quite.'}</strong>${q[3]}</div>`}</div>`;
+  }).join('') + (n === QC[k].length ? `<p class="qc-end">${ok} of ${n} correct. ${ok === n ? 'You can go on.' : 'Read the explanations and go back to the section.'} <button type="button" class="bd-go" onclick="qcReset('${k}')">Try again</button></p>` : '');
+}
+function qcPick(k, i, j) {
+  if (qcState[k][i] !== null) return;
+  qcState[k][i] = j; qcRender(k);
+  setTimeout(() => { const f = document.querySelectorAll('#qc-' + k + ' .qc-q')[i].querySelector('.feedback'); if (f) f.focus({ preventScroll: true }); }, 60);
+  if (Object.values(qcState).every(s => s.every(x => x !== null))) pMark('qc');
+}
+function qcReset(k) { qcState[k] = QC[k].map(() => null); qcRender(k); goSec('sec-' + k); }
+
+const CLAIMS = [["Qualified immunity protects police officers from criminal charges.", "false", "Facts & Data, “Qualified Immunity”", "facts", "The doctrine applies to civil lawsuits. It does not prevent criminal charges."], ["Defunding the police means abolishing the police.", "misleading", "Overview 04, “Central demand”", "sec-04", "Some activists do want to abolish the police. The demand itself calls for moving part of the budget to healthcare, education, and community programs."], ["Obama, Trump, and Biden all changed federal policing policy by executive order.", "supported", "Overview 04", "sec-04", "Obama signed EO 13688 (2015), Trump EO 13809 (2017) and EO 14148 (2025), and Biden EO 14074 (2022)."], ["Most BLM protests in 2020 were violent.", "false", "Facts & Data and Overview 06", "facts", "94% of more than 10,000 BLM-linked events involved no violence or property damage. The damage at the others was very expensive, which explains part of the impression."], ["Public support for BLM has collapsed since 2020.", "misleading", "Facts & Data", "facts", "Support did fall, from 67% to 52%. But a small majority still supported BLM in 2025, so “collapsed” goes too far."], ["Fewer people were killed by police in 2025 than in 2024.", "supported", "Facts & Data, “The numbers”", "facts", "Mapping Police Violence counted 1,383 people in 2024 and 1,314 in 2025. One lower year does not prove a lasting trend."]];
+const V_NAMES = { supported: 'Supported', false: 'False', misleading: 'Misleading' };
+let cs = { pos: 0, ok: 0, pick: null };
+function clRender(focus) {
+  const box = document.getElementById('claims');
+  if (cs.pos >= CLAIMS.length) {
+    box.innerHTML = `<div class="v-count">Finished</div><p class="cl-text" tabindex="-1">${cs.ok} of ${CLAIMS.length} claims judged correctly.</p><p class="v-lead">Which claim surprised you most? Explain to a partner which piece of evidence was decisive.</p><button type="button" class="btn" onclick="cs={pos:0,ok:0,pick:null};clRender(true)">Start again</button>`;
+    pMark('cl');
+  } else {
+    const c = CLAIMS[cs.pos], p = cs.pick;
+    box.innerHTML = `<div class="v-count">Claim ${cs.pos + 1} of ${CLAIMS.length}</div><p class="cl-text" tabindex="-1">“${c[0]}”</p>
+      <p class="cl-where">Where to look: <button type="button" class="bd-go" onclick="${c[3] === 'facts' ? "goTab('facts')" : "goSec('" + c[3] + "')"}">${c[2]} →</button></p>
+      <label for="cl-ev">Your evidence: a figure, a name, or a short quotation</label><textarea id="cl-ev" rows="2"></textarea>
+      <div class="cl-btns" role="group" aria-label="Your verdict">${Object.keys(V_NAMES).map(v => `<button type="button" class="opt" data-v="${v}" onclick="clPick('${v}')">${V_NAMES[v]}</button>`).join('')}</div><div id="cl-fb"></div>`;
+  }
+  if (focus) setTimeout(() => box.querySelector('.cl-text').focus({ preventScroll: true }), 60);
+}
+function clPick(v) {
+  if (cs.pick !== null) return;
+  cs.pick = v; const c = CLAIMS[cs.pos], ok = v === c[1]; if (ok) cs.ok++;
+  document.querySelectorAll('.cl-btns .opt').forEach(b => { b.disabled = true; if (b.dataset.v === c[1]) b.classList.add('reveal-correct'); else if (b.dataset.v === v) b.classList.add('wrong'); });
+  document.getElementById('cl-fb').innerHTML = `<div class="feedback ${ok ? 'correct' : 'wrong'}" role="status"><strong>${ok ? '✓ Correct:' : '✗ Better:'} ${V_NAMES[c[1]].toLowerCase()}</strong>${c[4]} Compare this with your own evidence.</div><button type="button" class="btn primary" id="cl-next" onclick="cs.pos++;cs.pick=null;clRender(true)">${cs.pos < CLAIMS.length - 1 ? 'Next claim →' : 'See result →'}</button>`;
+  setTimeout(() => document.getElementById('cl-next').focus({ preventScroll: true }), 60);
+}
+
+const TERMS = [["consent decree", "A legally binding agreement that settles a civil case. A court supervises whether a police department carries out the reforms it has agreed to.", "consent decrees?"], ["manslaughter", "An unlawful killing that the law treats as less serious than murder, for example because it resulted from extreme carelessness.", "(?:second-degree )?manslaughter"], ["qualified immunity", "A legal doctrine that protects officials, including police officers, from paying damages in civil lawsuits unless they violated a clearly established right. Criminal charges remain possible.", "qualified immunity"], ["second-degree murder", "A killing that counts as murder but is less serious than first-degree murder, usually because it was not planned. The exact definition differs from state to state.", "second-degree (?:unintentional )?murder"], ["third-degree murder", "A category that exists in only a few states. In Minnesota it covers causing a death through an extremely dangerous act, without the intention to kill.", "third-degree murder"], ["1033 program", "A federal program through which the Pentagon passes on surplus military equipment to local police.", "1033 program"], ["chokehold", "A hold around a person’s neck that can stop breathing or the flow of blood to the brain.", "chokeholds?"], ["misconduct registry", "A database that records officers who broke the rules, so that they cannot simply move to another police department.", "misconduct (?:registry|database)|database of (?:police )?misconduct"], ["no-knock warrant", "A court order that allows police to enter a home without knocking or announcing themselves first.", "no-knock warrants?"], ["pattern-or-practice investigation", "A federal investigation into whether a whole police department regularly violates people’s rights. It looks at the system, not at one officer.", "pattern.or.practice(?:\"|\\u201d)? investigations?"], ["police union contract", "An agreement between a city and its police union. It can also set rules for how officers may be questioned and disciplined.", "police union contracts?"], ["attorney general", "The head of the U.S. Department of Justice.", "attorney general"], ["Civil Rights Division", "The part of the Justice Department that enforces laws against discrimination and can investigate police departments.", "civil rights division"], ["DEI", "Short for diversity, equity, and inclusion: programs meant to give people from different backgrounds fair opportunities in schools, companies, and public offices.", "\\bDEI\\b"], ["executive order", "An instruction from the president to federal agencies. It does not need a vote in Congress, and a later president can revoke it.", "executive orders?"], ["National Guard", "Military reserve units in every state. Governors can call them up in emergencies or during unrest.", "national guard"], ["“All Lives Matter” and “Blue Lives Matter”", "Two slogans used in response to BLM. The first is criticized for ignoring the specific problem that BLM names. The second expresses support for police officers.", "\"?all lives matter\"?(?: and \"?blue lives matter\"?)?"], ["decentralized movement", "A movement without one leader or headquarters. Local groups act and speak for themselves.", "decentralized(?: movement)?"]];
+let termBack = null;
+function termMark() {
+  const roots = document.querySelectorAll('#tab-info .info-section, #tab-facts .fsec');
+  roots.forEach(root => {
+    if (root.querySelector('.map')) return;
+    TERMS.forEach((t, n) => {
+      const re = new RegExp(t[2], 'i');
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: x => x.parentElement.closest('a, button, h1, h2, h3, [role=heading], .qc, .quote-block, .sec-header, .fstat-num, .pol-step-tag, .fheadline, .pol-card-name, .demand-box-label') ? 2 : re.test(x.data) ? 1 : 3 });
+      const x = w.nextNode(); if (!x) return;
+      const m = x.data.match(re), a = x.splitText(m.index); a.splitText(m[0].length);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'term'; b.textContent = m[0]; b.setAttribute('aria-haspopup', 'dialog');
+      b.onclick = () => termOpen(n, b); a.replaceWith(b);
+    });
+  });
+}
+function termOpen(n, from) {
+  termBack = from; const box = document.getElementById('term-box');
+  box.innerHTML = `<strong>${TERMS[n][0]}</strong><p>${TERMS[n][1]}</p><div><button type="button" class="btn primary" onclick="termClose()">Close</button><button type="button" class="bd-go" onclick="termClose(true);goTab('vocab','voc-04');document.getElementById('gl-${n}').open=true">Open in glossary →</button></div>`;
+  box.hidden = false; box.querySelector('button').focus({ preventScroll: true });
+}
+function termClose(skip) { const b = document.getElementById('term-box'); if (b.hidden) return; b.hidden = true; if (!skip && termBack) termBack.focus({ preventScroll: true }); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') termClose(); });
+document.addEventListener('click', e => { if (!e.target.closest('#term-box, .term')) termClose(true); });
+document.addEventListener('DOMContentLoaded', () => { Object.keys(QC).forEach(qcRender); clRender(); termMark(); pShow(); });
 
 /* ─── QUIZ DATA ─── */
 const questions = [
@@ -1429,7 +1699,7 @@ function renderQuestion(app) {
     </button>`;
   }).join('');
 
-  const feedback = answered ? `<div class="feedback ${correct ? 'correct' : 'wrong'}">
+  const feedback = answered ? `<div class="feedback ${correct ? 'correct' : 'wrong'}" role="status">
     <strong>${correct ? '✓ Correct!' : '✗ Not quite.'}</strong>${q.exp}
   </div>` : '';
 
@@ -1448,7 +1718,7 @@ function renderQuestion(app) {
         <span class="q-pill">${q.section}</span>
         <span class="q-num">Q${qs.current + 1}</span>
       </div>
-      <p class="q-text">${q.q}</p>
+      <p class="q-text" tabindex="-1">${q.q}</p>
       <div class="options">${opts}</div>
       ${feedback}
     </div>
@@ -1495,23 +1765,24 @@ function renderResults(app) {
   app.innerHTML = `
     <div class="results-card">
       <div class="r-label">Quiz complete</div>
-      <div class="score-big">${score}/${questions.length}</div>
+      <div class="score-big" tabindex="-1">${score}/${questions.length}</div>
       <div class="score-sub">${pct}% correct</div>
       <div class="grade-badge ${gc}">${gt}</div>
       <div class="results-actions">
         <button class="btn" onclick="restartQ()">Try again</button>
-        <button class="btn primary" onclick="toggleReview()">Review answers ↓</button>
+        <button class="btn primary" onclick="toggleReview();document.getElementById('review-section').scrollIntoView()">Review answers ↓</button>
       </div>
     </div>
+    ${topicBreakdown()}
     <button class="review-toggle-btn" onclick="toggleReview()">Show / hide detailed review</button>
     <div id="review-section" style="display:none;"><div class="review-list">${review}</div></div>`;
 }
 
-function choose(i) { if (qs.selected[qs.current] !== null) return; qs.selected[qs.current] = i; renderQuiz(); }
-function qNext() { if (qs.current < questions.length - 1) { qs.current++; renderQuiz(); } }
-function qPrev() { if (qs.current > 0) { qs.current--; renderQuiz(); } }
-function finishQ() { qs.phase = 'results'; renderQuiz(); }
-function restartQ() { qs = { current: 0, selected: new Array(questions.length).fill(null), phase: 'quiz' }; renderQuiz(); }
+function choose(i) { if (qs.selected[qs.current] !== null) return; qs.selected[qs.current] = i; renderQuiz(); quizFocus('.btn.primary'); }
+function qNext() { if (qs.current < questions.length - 1) { qs.current++; renderQuiz(); quizFocus('.q-text'); } }
+function qPrev() { if (qs.current > 0) { qs.current--; renderQuiz(); quizFocus('.q-text'); } }
+function finishQ() { pMark('quiz'); qs.phase = 'results'; renderQuiz(); quizFocus('.score-big'); }
+function restartQ() { qs = { current: 0, selected: new Array(questions.length).fill(null), phase: 'quiz' }; renderQuiz(); quizFocus('.q-text'); }
 function toggleReview() { const el = document.getElementById('review-section'); if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none'; }
 
 renderQuiz();
@@ -1592,6 +1863,7 @@ function vFinish(ok, html) {
 function vNext() {
   if (vu.pos < vu.list.length - 1) { vu.pos++; vu.tries = 0; vu.hint = false; vu.done = false; return vRenderUse(true); }
   const m = vu.missed;
+  pMark('voc');
   vEl('v-use').innerHTML = `
     <div class="v-count" role="status">Finished</div>
     <p class="v-sentence">${vu.list.length - m.length} of ${vu.list.length} correct at the first try, without a hint.</p>
@@ -1635,5 +1907,7 @@ vRenderCards();
 vStartUse(V_GAPS.map((_, i) => i));
 vRenderDeep();
 </script>
+<button type="button" class="to-top on-info" onclick="goSec('toc-top')" aria-label="Back to the table of contents">↑ Contents</button>
+<div id="term-box" role="dialog" aria-label="Explanation of a term" hidden></div>
 </body>
 </html>

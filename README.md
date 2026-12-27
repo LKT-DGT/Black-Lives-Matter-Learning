@@ -12,10 +12,10 @@ The page is available at:
 
 ## Structure
 
-- **Overview** — What is BLM? · Origins · 12 key milestones (2012–2026) · Political reactions and reversals under four presidencies · "Defund the Police" · Significance today · Criticism and debate
+- **Overview** — What is BLM? · Origins · 12 key milestones (2012–2026) · Political reactions and reversals under four presidencies · "Defund the Police" · Significance today · Criticism and debate · The Big Picture (overview map). Learning path at the top, four Quick Checks (11 questions), key terms explained on tap
 - **Facts & Data** — Policing statistics, legal context (Qualified Immunity, Consent Decrees, structural barriers), case details (Michael Brown, Chauvin verdict, Arbery, economic backdrop), list of sources
-- **Vocabulary** — English–English practice with 24 expressions in four topic fields: flip cards, 16 gap sentences for active use, 8 expressions to understand in context
-- **Quiz** — 24 multiple-choice questions with instant feedback and explanations
+- **Vocabulary** — English–English practice with 24 expressions in four topic fields: flip cards, 16 gap sentences for active use, 8 expressions to understand in context, plus a glossary with 18 key terms
+- **Quiz** — "Check the Claim" (six statements to judge with evidence from the page) and 24 multiple-choice questions with instant feedback, explanations, and a result by topic
 
 ## Companion material
 
@@ -25,7 +25,7 @@ Used alongside Pathway Advanced (Westermann, Qualifikationsphase 2022):
 
 ## Last updated
 
-December 2026: facts and statistics revised, sources linked, developments from 2025 and 2026 and a section on criticism added, quiz revised, vocabulary practice added.
+December 2026: facts and statistics revised, sources linked, developments from 2025 and 2026 and a section on criticism added, quiz revised, vocabulary practice, glossary, Quick Checks, "Check the Claim", overview map, and learning path added.
 
 ## Credits and licence
 
