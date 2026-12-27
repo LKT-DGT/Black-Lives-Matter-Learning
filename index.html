@@ -562,6 +562,14 @@ body::before {
   .score-big { font-size: 56px; }
   .page { padding: 2rem 1rem 5rem; }
 }
+
+/* ─── FOOTER (Overview only) ─── */
+.site-footer { margin-top: 3.5rem; padding: 1.5rem 0 0.5rem; border-top: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1.6fr auto; gap: 1.5rem; align-items: start; font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
+.site-footer strong { display: block; color: var(--accent); font-weight: 500; }
+.site-footer a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer a:hover, .site-footer a:focus-visible { color: var(--accent); }
+.site-footer a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 640px) { .site-footer { grid-template-columns: 1fr; gap: 0.75rem; } }
 </style>
 </head>
 <body>
@@ -882,6 +890,12 @@ body::before {
   <div style="text-align:center; margin-top:2.5rem;">
     <button class="btn primary" onclick="switchTab('quiz', document.querySelectorAll('.nav-tab')[2])">Take the Quiz →</button>
   </div>
+
+  <footer class="site-footer">
+    <div><strong>Black Lives Matter</strong>© 2026 Christin-Maria Leukert</div>
+    <div>Web design developed with Claude (Anthropic) · Content revised with Perplexity Computer (Perplexity)</div>
+    <div><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a></div>
+  </footer>
 </div>
 
 <!-- ═══ FACTS PAGE ═══ -->
